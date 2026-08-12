@@ -24,9 +24,7 @@ export default function POSPage() {
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
       {/* Top POS Header */}
       <POSHeader
-        isOpen={store.cashier.isOpen}
         onToggleSideNav={() => store.setIsSideNavOpen(true)}
-        onToggleStoreStatus={store.toggleStoreStatus}
         onOpenMobileCart={() => store.setIsMobileCartOpen(true)}
         cartItemCount={cartItemCount}
         showCartButton={store.activeTab === "pos"}

@@ -1,22 +1,18 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Menu, Calendar, Clock, Power, ShoppingCart } from "lucide-react"
+import { Menu, Calendar, Clock, ShoppingCart } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 interface POSHeaderProps {
-  isOpen: boolean
   onToggleSideNav: () => void
-  onToggleStoreStatus: () => void
   onOpenMobileCart: () => void
   cartItemCount: number
   showCartButton?: boolean
 }
 
 export function POSHeader({
-  isOpen,
   onToggleSideNav,
-  onToggleStoreStatus,
   onOpenMobileCart,
   cartItemCount,
   showCartButton = true,
@@ -76,30 +72,6 @@ export function POSHeader({
       </div>
 
       <div className="flex items-center gap-2.5">
-        {/* Open / Close Order Status Toggle */}
-        <button
-          onClick={onToggleStoreStatus}
-          className="flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-accent transition-colors"
-        >
-          <span
-            className={`size-2 rounded-full ${
-              isOpen ? "bg-emerald-500 animate-pulse" : "bg-destructive"
-            }`}
-          />
-          <span>{isOpen ? "Open Order" : "Close Order"}</span>
-        </button>
-
-        {/* Power Button */}
-        <Button
-          variant="outline"
-          size="icon-sm"
-          onClick={onToggleStoreStatus}
-          title={isOpen ? "Close Store / Turn Off" : "Open Store"}
-          className="rounded-full border-border text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
-        >
-          <Power className="size-3.5" />
-        </Button>
-
         {/* Mobile Cart Button */}
         {showCartButton && (
           <Button
