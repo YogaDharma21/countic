@@ -61,13 +61,13 @@ export function POSHeader({
         {/* Date Display */}
         <div className="hidden sm:flex items-center gap-2 rounded-full border border-border bg-muted/60 px-3 py-1.5 text-xs font-medium text-muted-foreground">
           <Calendar className="size-3.5 text-foreground" />
-          <span>{dateStr}</span>
+          <span suppressHydrationWarning>{dateStr}</span>
         </div>
 
         {/* Time Display */}
         <div className="hidden sm:flex items-center gap-2 rounded-full border border-border bg-muted/60 px-3 py-1.5 text-xs font-medium text-muted-foreground">
           <Clock className="size-3.5 text-foreground" />
-          <span>{timeStr}</span>
+          <span suppressHydrationWarning>{timeStr}</span>
         </div>
       </div>
 
@@ -83,7 +83,10 @@ export function POSHeader({
             <ShoppingCart className="size-4" />
             <span>Cart</span>
             {cartItemCount > 0 && (
-              <span className="flex size-5 items-center justify-center rounded-full bg-primary-foreground text-[11px] font-bold text-primary">
+              <span
+                suppressHydrationWarning
+                className="flex size-5 items-center justify-center rounded-full bg-primary-foreground text-[11px] font-bold text-primary"
+              >
                 {cartItemCount}
               </span>
             )}

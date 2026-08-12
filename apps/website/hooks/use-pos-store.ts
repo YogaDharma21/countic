@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react"
 import { posDb, Product, Category, Order, OrderItem, POSTable, CashierProfile, PROMOS } from "@/lib/db"
 
 export function usePosStore() {
+  const [isMounted, setIsMounted] = useState<boolean>(false)
   const [products, setProducts] = useState<Product[]>([])
   const [categories, setCategories] = useState<Category[]>([])
   const [orders, setOrders] = useState<Order[]>([])
@@ -31,6 +32,7 @@ export function usePosStore() {
   }, [])
 
   useEffect(() => {
+    setIsMounted(true)
     refreshData()
 
     const handleDbChange = () => {
@@ -197,6 +199,9 @@ export function usePosStore() {
   }
 
   return {
+    // State
+    isMounted,
+
     // Data
     products,
     filteredProducts,

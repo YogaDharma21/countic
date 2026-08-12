@@ -135,12 +135,12 @@ export default function POSPage() {
             className="flex w-full items-center justify-between rounded-md bg-primary text-primary-foreground px-4 py-3.5 shadow-xl hover:bg-primary/90 transition-transform active:scale-[0.99]"
           >
             <div className="flex items-center gap-2">
-              <div className="flex size-7 items-center justify-center rounded-full bg-primary-foreground/20 font-bold text-xs">
+              <div suppressHydrationWarning className="flex size-7 items-center justify-center rounded-full bg-primary-foreground/20 font-bold text-xs">
                 {cartItemCount}
               </div>
               <span className="text-sm font-bold">View Current Order</span>
             </div>
-            <span className="text-base font-extrabold">${store.total.toFixed(2)}</span>
+            <span suppressHydrationWarning className="text-base font-extrabold">${store.total.toFixed(2)}</span>
           </button>
         </div>
       )}
