@@ -29,6 +29,7 @@ export default function POSPage() {
         onToggleStoreStatus={store.toggleStoreStatus}
         onOpenMobileCart={() => store.setIsMobileCartOpen(true)}
         cartItemCount={cartItemCount}
+        showCartButton={store.activeTab === "pos"}
       />
 
       {/* Main Body */}
@@ -95,39 +96,41 @@ export default function POSPage() {
           )}
         </div>
 
-        {/* Right Desktop Order Summary & Cart Panel */}
-        <div className="hidden lg:block w-96 shrink-0 h-[calc(100vh-60px)] sticky top-[60px]">
-          <OrderCartPanel
-            items={store.cart.items}
-            customerName={store.cart.customerName}
-            orderNumber={store.cart.orderNumber}
-            tableNumber={store.cart.tableNumber}
-            orderType={store.cart.orderType}
-            subtotal={store.subtotal}
-            tax={store.tax}
-            discount={store.cart.discount || 0}
-            total={store.total}
-            promoCode={store.cart.promoCode}
-            selectedPaymentMethod={store.selectedPaymentMethod}
-            onUpdateQuantity={store.updateCartItemQuantity}
-            onUpdateNotes={store.updateCartItemNotes}
-            onRemoveItem={store.removeCartItem}
-            onUpdateCartDetails={store.updateCartDetails}
-            onOpenPromoModal={() => store.setIsPromoModalOpen(true)}
-            onRemovePromo={store.removePromoCode}
-            onOpenPaymentModal={() => store.setIsPaymentModalOpen(true)}
-            onPlaceOrder={() => {
-              const ord = store.placeOrder()
-              if (ord) {
-                alert(`Order ${ord.orderNumber} for ${ord.customerName} placed successfully!`)
-              }
-            }}
-          />
-        </div>
+        {/* Right Desktop Order Summary & Cart Panel (Only visible on POS tab) */}
+        {store.activeTab === "pos" && (
+          <div className="hidden lg:block w-96 shrink-0 h-[calc(100vh-60px)] sticky top-[60px]">
+            <OrderCartPanel
+              items={store.cart.items}
+              customerName={store.cart.customerName}
+              orderNumber={store.cart.orderNumber}
+              tableNumber={store.cart.tableNumber}
+              orderType={store.cart.orderType}
+              subtotal={store.subtotal}
+              tax={store.tax}
+              discount={store.cart.discount || 0}
+              total={store.total}
+              promoCode={store.cart.promoCode}
+              selectedPaymentMethod={store.selectedPaymentMethod}
+              onUpdateQuantity={store.updateCartItemQuantity}
+              onUpdateNotes={store.updateCartItemNotes}
+              onRemoveItem={store.removeCartItem}
+              onUpdateCartDetails={store.updateCartDetails}
+              onOpenPromoModal={() => store.setIsPromoModalOpen(true)}
+              onRemovePromo={store.removePromoCode}
+              onOpenPaymentModal={() => store.setIsPaymentModalOpen(true)}
+              onPlaceOrder={() => {
+                const ord = store.placeOrder()
+                if (ord) {
+                  alert(`Order ${ord.orderNumber} for ${ord.customerName} placed successfully!`)
+                }
+              }}
+            />
+          </div>
+        )}
       </main>
 
-      {/* Mobile Floating View Cart Bar */}
-      {cartItemCount > 0 && !store.isMobileCartOpen && (
+      {/* Mobile Floating View Cart Bar (Only visible on POS tab) */}
+      {store.activeTab === "pos" && cartItemCount > 0 && !store.isMobileCartOpen && (
         <div className="lg:hidden fixed bottom-4 left-4 right-4 z-40">
           <button
             onClick={() => store.setIsMobileCartOpen(true)}

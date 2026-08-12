@@ -10,6 +10,7 @@ interface POSHeaderProps {
   onToggleStoreStatus: () => void
   onOpenMobileCart: () => void
   cartItemCount: number
+  showCartButton?: boolean
 }
 
 export function POSHeader({
@@ -18,6 +19,7 @@ export function POSHeader({
   onToggleStoreStatus,
   onOpenMobileCart,
   cartItemCount,
+  showCartButton = true,
 }: POSHeaderProps) {
   const [timeStr, setTimeStr] = useState<string>("07:59 AM")
   const [dateStr, setDateStr] = useState<string>("Wed, 29 May 2024")
@@ -99,20 +101,22 @@ export function POSHeader({
         </Button>
 
         {/* Mobile Cart Button */}
-        <Button
-          variant="default"
-          size="sm"
-          onClick={onOpenMobileCart}
-          className="flex lg:hidden items-center gap-1.5 rounded-md bg-primary text-primary-foreground font-medium hover:bg-primary/90 shadow-xs"
-        >
-          <ShoppingCart className="size-4" />
-          <span>Cart</span>
-          {cartItemCount > 0 && (
-            <span className="flex size-5 items-center justify-center rounded-full bg-primary-foreground text-[11px] font-bold text-primary">
-              {cartItemCount}
-            </span>
-          )}
-        </Button>
+        {showCartButton && (
+          <Button
+            variant="default"
+            size="sm"
+            onClick={onOpenMobileCart}
+            className="flex lg:hidden items-center gap-1.5 rounded-md bg-primary text-primary-foreground font-medium hover:bg-primary/90 shadow-xs"
+          >
+            <ShoppingCart className="size-4" />
+            <span>Cart</span>
+            {cartItemCount > 0 && (
+              <span className="flex size-5 items-center justify-center rounded-full bg-primary-foreground text-[11px] font-bold text-primary">
+                {cartItemCount}
+              </span>
+            )}
+          </Button>
+        )}
       </div>
     </header>
   )
