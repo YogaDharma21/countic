@@ -1,9 +1,16 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { X, Minus, Plus } from "lucide-react"
+import { Minus, Plus } from "lucide-react"
 import { Product } from "@/lib/db"
 import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
 
 interface ProductDetailModalProps {
   isOpen: boolean
@@ -28,7 +35,7 @@ export function ProductDetailModal({
     }
   }, [isOpen, product])
 
-  if (!isOpen || !product) return null
+  if (!product) return null
 
   const totalPrice = (product.price * quantity).toFixed(2)
 
@@ -38,27 +45,14 @@ export function ProductDetailModal({
   }
 
   return (
-    <div
-      onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-md overflow-hidden rounded-md border border-border bg-card shadow-xl animate-in fade-in zoom-in-95 duration-200"
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-border px-5 py-4">
-          <h3 className="text-base font-semibold text-foreground">Detail Menu</h3>
-          <button
-            onClick={onClose}
-            className="flex size-7 items-center justify-center rounded-full text-destructive hover:bg-destructive/10"
-          >
-            <X className="size-4" />
-          </button>
-        </div>
+    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="max-w-md p-5 bg-card">
+        <DialogHeader className="pb-2 border-b border-border">
+          <DialogTitle className="text-base font-semibold">Detail Menu</DialogTitle>
+        </DialogHeader>
 
         {/* Content */}
-        <div className="p-5 flex flex-col gap-4 max-h-[80vh] overflow-y-auto">
+        <div className="flex flex-col gap-4 max-h-[75vh] overflow-y-auto pt-2">
           {/* Image */}
           <div className="relative aspect-4/3 w-full overflow-hidden rounded-md bg-muted">
             <img
@@ -70,11 +64,9 @@ export function ProductDetailModal({
 
           {/* Details */}
           <div className="flex flex-col gap-2">
-            <span
-              className={`self-start inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${product.badgeColor}`}
-            >
+            <Badge variant="secondary" className="self-start text-xs font-semibold">
               {product.categoryName}
-            </span>
+            </Badge>
 
             <h2 className="text-lg font-bold text-foreground">{product.name}</h2>
             <p className="text-xs text-muted-foreground leading-relaxed">{product.description}</p>
@@ -97,20 +89,24 @@ export function ProductDetailModal({
 
           {/* Quantity Stepper */}
           <div className="flex items-center justify-center gap-4 rounded-md border border-border bg-muted/40 py-2">
-            <button
+            <Button
+              variant="outline"
+              size="icon-sm"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
               disabled={quantity <= 1}
-              className="flex size-8 items-center justify-center rounded-md border border-border bg-card text-foreground hover:bg-muted disabled:opacity-40"
+              className="size-8 rounded-md"
             >
               <Minus className="size-3.5" />
-            </button>
+            </Button>
             <span className="text-base font-bold text-foreground w-8 text-center">{quantity}</span>
-            <button
+            <Button
+              variant="outline"
+              size="icon-sm"
               onClick={() => setQuantity((q) => q + 1)}
-              className="flex size-8 items-center justify-center rounded-md border border-border bg-card text-foreground hover:bg-muted"
+              className="size-8 rounded-md"
             >
               <Plus className="size-3.5" />
-            </button>
+            </Button>
           </div>
 
           {/* Add to Cart Button */}
@@ -121,7 +117,7 @@ export function ProductDetailModal({
             Add to Cart (${totalPrice})
           </Button>
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   )
 }

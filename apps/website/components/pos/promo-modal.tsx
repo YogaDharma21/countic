@@ -1,9 +1,17 @@
 "use client"
 
 import { useState } from "react"
-import { Ticket, X, Check } from "lucide-react"
+import { Ticket, Check } from "lucide-react"
 import { PROMOS } from "@/lib/db"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Badge } from "@/components/ui/badge"
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
 
 interface PromoModalProps {
   isOpen: boolean
@@ -21,8 +29,6 @@ export function PromoModal({
   const [inputCode, setInputCode] = useState("")
   const [feedback, setFeedback] = useState<{ success: boolean; message: string } | null>(null)
 
-  if (!isOpen) return null
-
   const handleApply = (codeToApply: string) => {
     const res = onApplyPromo(codeToApply)
     setFeedback(res)
@@ -35,35 +41,23 @@ export function PromoModal({
   }
 
   return (
-    <div
-      onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs"
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-sm rounded-md border border-border bg-card p-5 shadow-xl animate-in zoom-in-95 duration-150"
-      >
-        <div className="flex items-center justify-between border-b border-border pb-3">
-          <div className="flex items-center gap-2">
+    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="max-w-sm p-5 bg-card">
+        <DialogHeader className="pb-2 border-b border-border">
+          <DialogTitle className="flex items-center gap-2 text-sm font-bold">
             <Ticket className="size-4 text-foreground" />
-            <h3 className="text-sm font-bold text-foreground">Apply Promo Voucher</h3>
-          </div>
-          <button
-            onClick={onClose}
-            className="flex size-7 items-center justify-center rounded-full text-destructive hover:bg-destructive/10"
-          >
-            <X className="size-4" />
-          </button>
-        </div>
+            <span>Apply Promo Voucher</span>
+          </DialogTitle>
+        </DialogHeader>
 
-        <div className="mt-4 flex flex-col gap-4">
+        <div className="mt-2 flex flex-col gap-4">
           <div className="flex gap-2">
-            <input
+            <Input
               type="text"
               value={inputCode}
               onChange={(e) => setInputCode(e.target.value.toUpperCase())}
-              placeholder="Enter Promo Code (e.g. SWEET10)"
-              className="flex-1 rounded-md border border-border bg-muted/30 px-3 py-2 text-xs font-mono uppercase text-foreground outline-none focus:border-primary"
+              placeholder="Promo Code (SWEET10)"
+              className="flex-1 text-xs font-mono uppercase bg-muted/30"
             />
             <Button
               size="sm"
@@ -105,13 +99,13 @@ export function PromoModal({
                     <div className="font-mono font-bold">{p.code}</div>
                     <div className="text-[11px] text-muted-foreground">{p.description}</div>
                   </div>
-                  {isCurrent && <Check className="size-4 text-primary" />}
+                  {isCurrent && <Badge variant="default" className="text-[10px]">Applied</Badge>}
                 </div>
               )
             })}
           </div>
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   )
 }

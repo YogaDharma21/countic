@@ -11,14 +11,16 @@ import {
   Pencil,
   ChevronLeft,
   ChevronRight,
-  Receipt,
   X,
-  ChefHat,
-  CheckCircle2,
-  UtensilsCrossed,
 } from "lucide-react"
 import { Order, POSTable } from "@/lib/db"
 import { Button } from "@/components/ui/button"
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { Input } from "@/components/ui/input"
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select"
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 
 interface ActivityViewProps {
   orders: Order[]
@@ -35,7 +37,7 @@ export function ActivityView({
   onUpdateTable,
   onAddTable,
 }: ActivityViewProps) {
-  const [subTab, setSubTab] = useState<"queue" | "tables" | "history">("queue")
+  const [subTab, setSubTab] = useState<string>("queue")
   const [sidebarSearch, setSidebarSearch] = useState("")
 
   // --- SubTab 1: Billing Queue state ---
@@ -113,10 +115,10 @@ export function ActivityView({
   }
 
   return (
-    <div className="flex flex-col lg:flex-row min-h-[calc(100vh-80px)] w-full gap-5">
-      {/* Sub-Sidebar Navigation */}
-      <aside className="w-full lg:w-64 shrink-0 rounded-md border border-border bg-card p-4 flex flex-col justify-between shadow-xs">
-        <div className="flex flex-col gap-4">
+    <Tabs value={subTab} onValueChange={setSubTab} className="flex flex-col lg:flex-row min-h-[calc(100vh-80px)] w-full gap-5">
+      {/* Sub-Sidebar Navigation Card */}
+      <Card className="w-full lg:w-64 shrink-0 p-4 flex flex-col justify-between shadow-xs bg-card">
+        <CardContent className="p-0 flex flex-col gap-4">
           {/* Breadcrumb Title */}
           <div className="text-xs font-bold text-muted-foreground flex items-center gap-1.5">
             <span>Activity</span>
@@ -128,61 +130,45 @@ export function ActivityView({
 
           {/* Sub-Sidebar Search */}
           <div className="relative w-full">
-            <Search className="absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
-            <input
+            <Search className="absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground pointer-events-none" />
+            <Input
               type="text"
               value={sidebarSearch}
               onChange={(e) => setSidebarSearch(e.target.value)}
               placeholder="Search..."
-              className="w-full rounded-md border border-border bg-muted/30 py-2 pl-9 pr-3 text-xs text-foreground outline-none transition-colors focus:border-primary"
+              className="pl-9 text-xs h-9 bg-muted/30"
             />
           </div>
 
           {/* Sub Navigation Tabs */}
-          <nav className="flex flex-col gap-2">
-            <button
-              onClick={() => setSubTab("queue")}
-              className={`flex w-full items-center justify-between rounded-md px-3.5 py-3 text-xs font-bold transition-all ${
-                subTab === "queue"
-                  ? "bg-primary text-primary-foreground shadow-xs"
-                  : "bg-muted/30 text-foreground hover:bg-muted"
-              }`}
+          <TabsList className="flex flex-col h-auto w-full gap-2 bg-transparent p-0">
+            <TabsTrigger
+              value="queue"
+              className="flex w-full items-center justify-between rounded-md px-3.5 py-3 text-xs font-bold transition-all data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-xs"
             >
               <span>Billing Queue</span>
               {activeQueueCount > 0 && (
-                <span
-                  className={`flex size-5 items-center justify-center rounded-full text-[10px] font-extrabold ${
-                    subTab === "queue" ? "bg-primary-foreground text-primary" : "bg-primary text-primary-foreground"
-                  }`}
-                >
+                <Badge variant="secondary" className="size-5 p-0 flex items-center justify-center rounded-full text-[10px] font-extrabold">
                   {activeQueueCount}
-                </span>
+                </Badge>
               )}
-            </button>
+            </TabsTrigger>
 
-            <button
-              onClick={() => setSubTab("tables")}
-              className={`flex w-full items-center justify-between rounded-md px-3.5 py-3 text-xs font-bold transition-all ${
-                subTab === "tables"
-                  ? "bg-primary text-primary-foreground shadow-xs"
-                  : "bg-muted/30 text-foreground hover:bg-muted"
-              }`}
+            <TabsTrigger
+              value="tables"
+              className="flex w-full items-center justify-between rounded-md px-3.5 py-3 text-xs font-bold transition-all data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-xs"
             >
               <span>Tables</span>
-            </button>
+            </TabsTrigger>
 
-            <button
-              onClick={() => setSubTab("history")}
-              className={`flex w-full items-center justify-between rounded-md px-3.5 py-3 text-xs font-bold transition-all ${
-                subTab === "history"
-                  ? "bg-primary text-primary-foreground shadow-xs"
-                  : "bg-muted/30 text-foreground hover:bg-muted"
-              }`}
+            <TabsTrigger
+              value="history"
+              className="flex w-full items-center justify-between rounded-md px-3.5 py-3 text-xs font-bold transition-all data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-xs"
             >
               <span>Order History</span>
-            </button>
-          </nav>
-        </div>
+            </TabsTrigger>
+          </TabsList>
+        </CardContent>
 
         {/* Bakehouse POS Footer */}
         <div className="mt-8 border-t border-border pt-4 flex flex-col gap-1.5 text-[11px] text-muted-foreground">
@@ -202,39 +188,34 @@ export function ActivityView({
             </div>
           </div>
         </div>
-      </aside>
+      </Card>
 
       {/* Main Activity Content Area */}
-      <div className="flex-1 flex flex-col gap-5 rounded-md border border-border bg-card p-4 sm:p-6 shadow-xs overflow-y-auto">
-        {/* SUB-VIEW 1: BILLING QUEUE */}
-        {subTab === "queue" && (
-          <div className="flex flex-col justify-between gap-6 h-full">
+      <Card className="flex-1 flex flex-col gap-5 p-4 sm:p-6 shadow-xs overflow-y-auto bg-card">
+        <CardContent className="p-0 h-full">
+          {/* SUB-VIEW 1: BILLING QUEUE */}
+          <TabsContent value="queue" className="mt-0 flex flex-col justify-between gap-6 h-full">
             <div className="flex flex-col gap-4">
               {/* Filter Tabs & Queue Count */}
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   {(["All", "Active", "Closed"] as const).map((tab) => (
-                    <button
+                    <Button
                       key={tab}
+                      variant={queueFilter === tab ? "default" : "outline"}
+                      size="sm"
                       onClick={() => setQueueFilter(tab)}
-                      className={`rounded-full px-5 py-1.5 text-xs font-bold transition-all ${
-                        queueFilter === tab
-                          ? "border border-primary bg-card text-foreground shadow-xs"
-                          : "bg-muted/40 text-muted-foreground hover:bg-muted"
-                      }`}
+                      className="rounded-full text-xs font-bold"
                     >
                       {tab}
-                    </button>
+                    </Button>
                   ))}
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-muted px-3 py-1 text-xs font-bold text-foreground border border-border">
+                  <Badge variant="outline" className="px-3 py-1 text-xs font-bold">
                     {activeQueueCount} Active Queue
-                  </span>
-                  <button className="flex size-7 items-center justify-center rounded-md border border-border bg-card text-muted-foreground hover:bg-muted">
-                    •••
-                  </button>
+                  </Badge>
                 </div>
               </div>
 
@@ -262,15 +243,12 @@ export function ActivityView({
                       <span className="text-base font-extrabold text-foreground">
                         ${ord.total.toFixed(2)}
                       </span>
-                      <span
-                        className={`rounded-full px-3 py-1 text-xs font-bold border ${
-                          ord.queueStatus === "Closed" || ord.status === "Completed"
-                            ? "bg-destructive/10 text-destructive border-destructive/20"
-                            : "bg-primary/10 text-primary border-primary/20"
-                        }`}
+                      <Badge
+                        variant={ord.queueStatus === "Closed" || ord.status === "Completed" ? "destructive" : "default"}
+                        className="rounded-full px-3 py-1 text-xs font-bold"
                       >
                         {ord.queueStatus === "Closed" || ord.status === "Completed" ? "Closed" : "Active"}
-                      </span>
+                      </Badge>
                     </div>
                   </div>
                 ))}
@@ -283,27 +261,27 @@ export function ActivityView({
                 <h3 className="text-sm font-bold text-foreground">Track Order</h3>
                 <div className="flex items-center gap-2">
                   <Search className="size-4 text-muted-foreground" />
-                  <button className="flex size-7 items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:bg-muted">
+                  <Button variant="outline" size="icon-sm" className="rounded-full size-7">
                     <ChevronLeft className="size-4" />
-                  </button>
-                  <button className="flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-xs">
+                  </Button>
+                  <Button size="icon-sm" className="rounded-full size-7 bg-primary text-primary-foreground">
                     <ChevronRight className="size-4" />
-                  </button>
+                  </Button>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {orders.slice(0, 4).map((ord) => (
-                  <div
+                  <Card
                     key={ord.id}
-                    className="flex flex-col justify-between rounded-md border border-border bg-muted/20 p-3 shadow-2xs"
+                    className="flex flex-col justify-between p-3 shadow-none bg-muted/20 border-border"
                   >
-                    <div>
+                    <CardContent className="p-0">
                       <div className="flex items-center justify-between border-b border-border pb-2">
                         <span className="text-xs font-bold text-foreground">{ord.customerName}</span>
-                        <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-bold text-foreground border border-border">
+                        <Badge variant="outline" className="text-[10px] font-bold">
                           {ord.status}
-                        </span>
+                        </Badge>
                       </div>
 
                       <div className="my-2 flex flex-col gap-0.5 text-[11px] text-muted-foreground">
@@ -326,64 +304,61 @@ export function ActivityView({
                           </button>
                         )}
                       </div>
-                    </div>
 
-                    <div className="mt-3 flex items-center justify-between border-t border-border pt-2 text-[11px]">
-                      <span className="text-muted-foreground">Total Order:</span>
-                      <span className="font-bold text-foreground">
-                        {ord.items.reduce((s, i) => s + i.quantity, 0)} Items
-                      </span>
-                    </div>
-                  </div>
+                      <div className="mt-3 flex items-center justify-between border-t border-border pt-2 text-[11px]">
+                        <span className="text-muted-foreground">Total Order:</span>
+                        <span className="font-bold text-foreground">
+                          {ord.items.reduce((s, i) => s + i.quantity, 0)} Items
+                        </span>
+                      </div>
+                    </CardContent>
+                  </Card>
                 ))}
               </div>
             </div>
-          </div>
-        )}
+          </TabsContent>
 
-        {/* SUB-VIEW 2: TABLES FLOOR MAP */}
-        {subTab === "tables" && (
-          <div className="flex flex-col gap-6">
+          {/* SUB-VIEW 2: TABLES FLOOR MAP */}
+          <TabsContent value="tables" className="mt-0 flex flex-col gap-6">
             {/* Top Header Controls */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <h2 className="text-base font-bold text-foreground">Add Table</h2>
-                <button
+                <Button
+                  size="icon-sm"
                   onClick={() => setIsAddTableOpen(true)}
-                  className="flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-xs"
+                  className="rounded-full size-7 bg-primary text-primary-foreground hover:bg-primary/90"
                   title="Add new table"
                 >
                   <Plus className="size-4" />
-                </button>
+                </Button>
               </div>
 
               {/* Floor Selector Pills */}
               <div className="flex items-center gap-2">
                 {(["1st Floor", "2nd Floor", "3rd Floor"] as const).map((fl) => (
-                  <button
+                  <Button
                     key={fl}
+                    variant={selectedFloor === fl ? "default" : "outline"}
+                    size="sm"
                     onClick={() => setSelectedFloor(fl)}
-                    className={`rounded-full px-4 py-1.5 text-xs font-bold transition-all ${
-                      selectedFloor === fl
-                        ? "border border-primary bg-card text-foreground shadow-xs"
-                        : "bg-muted/40 text-muted-foreground hover:bg-muted"
-                    }`}
+                    className="rounded-full text-xs font-bold"
                   >
                     {fl}
-                  </button>
+                  </Button>
                 ))}
               </div>
 
               <div className="flex items-center gap-2">
-                <button className="flex size-7 items-center justify-center rounded-md border border-border bg-card text-muted-foreground hover:bg-muted">
+                <Button variant="outline" size="icon-sm" className="size-7">
                   <Pencil className="size-3.5" />
-                </button>
-                <button className="flex size-7 items-center justify-center rounded-md border border-border bg-card text-muted-foreground hover:bg-muted">
+                </Button>
+                <Button variant="outline" size="icon-sm" className="size-7">
                   <Search className="size-3.5" />
-                </button>
-                <button className="flex size-7 items-center justify-center rounded-md border border-border bg-card text-muted-foreground hover:bg-muted">
+                </Button>
+                <Button variant="outline" size="icon-sm" className="size-7">
                   <Filter className="size-3.5" />
-                </button>
+                </Button>
               </div>
             </div>
 
@@ -435,25 +410,21 @@ export function ActivityView({
                 </span>
               </div>
             </div>
-          </div>
-        )}
+          </TabsContent>
 
-        {/* SUB-VIEW 3: ORDER HISTORY */}
-        {subTab === "history" && (
-          <div className="flex flex-col gap-5">
+          {/* SUB-VIEW 3: ORDER HISTORY */}
+          <TabsContent value="history" className="mt-0 flex flex-col gap-5">
             {/* Header Controls */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
-              <div className="flex items-center gap-2">
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
-                  <input
-                    type="text"
-                    value={historySearch}
-                    onChange={(e) => setHistorySearch(e.target.value)}
-                    placeholder="Search history..."
-                    className="rounded-md border border-border bg-muted/30 py-2 pl-9 pr-3 text-xs text-foreground outline-none focus:border-primary"
-                  />
-                </div>
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground pointer-events-none" />
+                <Input
+                  type="text"
+                  value={historySearch}
+                  onChange={(e) => setHistorySearch(e.target.value)}
+                  placeholder="Search history..."
+                  className="pl-9 text-xs h-9 bg-muted/30"
+                />
               </div>
 
               {/* Filters */}
@@ -475,22 +446,21 @@ export function ActivityView({
                   />
                 </div>
 
-                <div className="flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1.5 text-xs text-foreground">
-                  <Clock className="size-3.5 text-foreground" />
-                  <select
-                    value={timeFilter}
-                    onChange={(e) => setTimeFilter(e.target.value)}
-                    className="bg-transparent outline-none text-xs"
-                  >
-                    <option value="all">08.00 AM - 01.00 PM</option>
-                    <option value="morning">Morning (08:00 - 12:00)</option>
-                    <option value="afternoon">Afternoon (12:00 - 17:00)</option>
-                  </select>
-                </div>
+                <Select value={timeFilter} onValueChange={(val) => val && setTimeFilter(val)}>
+                  <SelectTrigger className="h-9 text-xs bg-card w-48">
+                    <Clock className="size-3.5 mr-1" />
+                    <SelectValue placeholder="Time filter" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">08.00 AM - 01.00 PM</SelectItem>
+                    <SelectItem value="morning">Morning (08:00 - 12:00)</SelectItem>
+                    <SelectItem value="afternoon">Afternoon (12:00 - 17:00)</SelectItem>
+                  </SelectContent>
+                </Select>
 
                 <Button
                   onClick={handleExportCSV}
-                  className="flex items-center gap-1.5 rounded-md bg-primary text-xs font-bold text-primary-foreground hover:bg-primary/90 shadow-xs"
+                  className="flex items-center gap-1.5 text-xs font-bold bg-primary text-primary-foreground hover:bg-primary/90 shadow-xs"
                 >
                   <span>Download</span>
                   <Download className="size-3.5" />
@@ -499,7 +469,7 @@ export function ActivityView({
             </div>
 
             {/* History Table */}
-            <div className="rounded-md border border-border bg-card overflow-x-auto shadow-2xs">
+            <Card className="overflow-x-auto shadow-none border-border">
               <table className="w-full text-left text-xs text-foreground min-w-[700px]">
                 <thead className="bg-muted/40 border-b border-border text-muted-foreground font-bold">
                   <tr>
@@ -533,55 +503,56 @@ export function ActivityView({
                       </td>
                       <td className="p-3 font-extrabold">USD {ord.total.toFixed(2)}</td>
                       <td className="p-3">
-                        <span
-                          className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold border ${
-                            ord.paymentStatus === "Unpaid" || ord.status === "Cancelled"
-                              ? "bg-destructive/10 text-destructive border-destructive/20"
-                              : "bg-muted text-foreground border-border"
-                          }`}
+                        <Badge
+                          variant={ord.paymentStatus === "Unpaid" || ord.status === "Cancelled" ? "destructive" : "outline"}
+                          className="text-[10px] font-bold"
                         >
                           {ord.paymentStatus || "Paid"}
-                        </span>
+                        </Badge>
                       </td>
                       <td className="p-3 text-right">
-                        <button
+                        <Button
+                          variant="link"
+                          size="sm"
                           onClick={() => setSelectedOrderForDetail(ord)}
-                          className="font-bold text-foreground underline hover:text-primary"
+                          className="h-auto p-0 font-bold text-foreground hover:text-primary"
                         >
                           Detail
-                        </button>
+                        </Button>
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-            </div>
-          </div>
-        )}
-      </div>
+            </Card>
+          </TabsContent>
+        </CardContent>
+      </Card>
 
       {/* Edit Table Modal */}
-      {editingTable && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-sm rounded-md border border-border bg-card p-5 shadow-xl">
-            <h3 className="text-sm font-bold text-foreground mb-3">Manage Table {editingTable.name}</h3>
+      <Dialog open={!!editingTable} onOpenChange={(open) => !open && setEditingTable(null)}>
+        {editingTable && (
+          <DialogContent className="max-w-sm p-5 bg-card">
+            <DialogHeader>
+              <DialogTitle className="text-sm font-bold">Manage Table {editingTable.name}</DialogTitle>
+            </DialogHeader>
             <div className="flex flex-col gap-3 text-xs">
               <div>
                 <label className="text-muted-foreground font-medium mb-1 block">Customer Name</label>
-                <input
+                <Input
                   type="text"
                   value={editingTable.customerName || ""}
                   onChange={(e) =>
                     setEditingTable({ ...editingTable, customerName: e.target.value })
                   }
                   placeholder="e.g. Sharon"
-                  className="w-full rounded-md border border-border bg-muted/40 p-2 text-foreground outline-none focus:border-primary"
+                  className="text-xs"
                 />
               </div>
 
               <div>
                 <label className="text-muted-foreground font-medium mb-1 block">Guests Count</label>
-                <input
+                <Input
                   type="number"
                   min="0"
                   max={editingTable.capacity}
@@ -592,35 +563,39 @@ export function ActivityView({
                       guestCount: parseInt(e.target.value) || 0,
                     })
                   }
-                  className="w-full rounded-md border border-border bg-muted/40 p-2 text-foreground outline-none focus:border-primary"
+                  className="text-xs"
                 />
               </div>
 
               <div>
                 <label className="text-muted-foreground font-medium mb-1 block">Table Status</label>
-                <select
+                <Select
                   value={editingTable.status}
-                  onChange={(e) =>
+                  onValueChange={(val) =>
                     setEditingTable({
                       ...editingTable,
-                      status: e.target.value as POSTable["status"],
+                      status: val as POSTable["status"],
                     })
                   }
-                  className="w-full rounded-md border border-border bg-muted/40 p-2 text-foreground outline-none focus:border-primary"
                 >
-                  <option value="Available">Available</option>
-                  <option value="Served">Served</option>
-                  <option value="Reserved">Reserved</option>
-                </select>
+                  <SelectTrigger className="h-9 text-xs">
+                    <SelectValue placeholder="Status" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Available">Available</SelectItem>
+                    <SelectItem value="Served">Served</SelectItem>
+                    <SelectItem value="Reserved">Reserved</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
 
               <div>
                 <label className="text-muted-foreground font-medium mb-1 block">Time</label>
-                <input
+                <Input
                   type="text"
                   value={editingTable.time || "09:00 AM"}
                   onChange={(e) => setEditingTable({ ...editingTable, time: e.target.value })}
-                  className="w-full rounded-md border border-border bg-muted/40 p-2 text-foreground outline-none focus:border-primary"
+                  className="text-xs"
                 />
               </div>
             </div>
@@ -640,92 +615,88 @@ export function ActivityView({
                 Save Table
               </Button>
             </div>
-          </div>
-        </div>
-      )}
+          </DialogContent>
+        )}
+      </Dialog>
 
       {/* Add New Table Modal */}
-      {isAddTableOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-sm rounded-md border border-border bg-card p-5 shadow-xl">
-            <h3 className="text-sm font-bold text-foreground mb-3">Add New Table to {selectedFloor}</h3>
-            <div className="flex flex-col gap-3 text-xs">
-              <div>
-                <label className="text-muted-foreground font-medium mb-1 block">Table Name</label>
-                <input
-                  type="text"
-                  value={newTableName}
-                  onChange={(e) => setNewTableName(e.target.value)}
-                  placeholder="e.g. T-17"
-                  className="w-full rounded-md border border-border bg-muted/40 p-2 outline-none focus:border-primary"
-                />
-              </div>
-
-              <div>
-                <label className="text-muted-foreground font-medium mb-1 block">Capacity</label>
-                <select
-                  value={newTableCapacity}
-                  onChange={(e) => setNewTableCapacity(parseInt(e.target.value) as 2 | 4 | 12)}
-                  className="w-full rounded-md border border-border bg-muted/40 p-2 outline-none focus:border-primary"
-                >
-                  <option value={2}>2 Persons Table</option>
-                  <option value={4}>4 Persons Table</option>
-                  <option value={12}>Max 12 Persons Table</option>
-                </select>
-              </div>
+      <Dialog open={isAddTableOpen} onOpenChange={setIsAddTableOpen}>
+        <DialogContent className="max-w-sm p-5 bg-card">
+          <DialogHeader>
+            <DialogTitle className="text-sm font-bold">Add New Table to {selectedFloor}</DialogTitle>
+          </DialogHeader>
+          <div className="flex flex-col gap-3 text-xs">
+            <div>
+              <label className="text-muted-foreground font-medium mb-1 block">Table Name</label>
+              <Input
+                type="text"
+                value={newTableName}
+                onChange={(e) => setNewTableName(e.target.value)}
+                placeholder="e.g. T-17"
+                className="text-xs"
+              />
             </div>
 
-            <div className="mt-4 flex justify-end gap-2">
-              <Button variant="outline" size="sm" onClick={() => setIsAddTableOpen(false)}>
-                Cancel
-              </Button>
-              <Button
-                size="sm"
-                onClick={() => {
-                  if (newTableName) {
-                    onAddTable({
-                      name: newTableName,
-                      floor: selectedFloor,
-                      capacity: newTableCapacity,
-                      guestCount: 0,
-                      time: "--:--",
-                      status: "Available",
-                    })
-                    setIsAddTableOpen(false)
-                    setNewTableName("")
-                  }
-                }}
-                className="bg-primary text-primary-foreground hover:bg-primary/90"
+            <div>
+              <label className="text-muted-foreground font-medium mb-1 block">Capacity</label>
+              <Select
+                value={newTableCapacity.toString()}
+                onValueChange={(val) => val && setNewTableCapacity(parseInt(val) as 2 | 4 | 12)}
               >
-                Add Table
-              </Button>
+                <SelectTrigger className="h-9 text-xs">
+                  <SelectValue placeholder="Select capacity" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="2">2 Persons Table</SelectItem>
+                  <SelectItem value="4">4 Persons Table</SelectItem>
+                  <SelectItem value="12">Max 12 Persons Table</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
           </div>
-        </div>
-      )}
+
+          <div className="mt-4 flex justify-end gap-2">
+            <Button variant="outline" size="sm" onClick={() => setIsAddTableOpen(false)}>
+              Cancel
+            </Button>
+            <Button
+              size="sm"
+              onClick={() => {
+                if (newTableName) {
+                  onAddTable({
+                    name: newTableName,
+                    floor: selectedFloor,
+                    capacity: newTableCapacity,
+                    guestCount: 0,
+                    time: "--:--",
+                    status: "Available",
+                  })
+                  setIsAddTableOpen(false)
+                  setNewTableName("")
+                }
+              }}
+              className="bg-primary text-primary-foreground hover:bg-primary/90"
+            >
+              Add Table
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* Order Detail Modal */}
-      {selectedOrderForDetail && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-md border border-border bg-card p-5 shadow-xl animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-border pb-3">
-              <div>
-                <span className="text-xs font-mono font-bold text-foreground">
-                  {selectedOrderForDetail.orderNumber}
-                </span>
-                <h3 className="text-sm font-bold text-foreground">
-                  {selectedOrderForDetail.customerName}&apos;s Order Receipt
-                </h3>
-              </div>
-              <button
-                onClick={() => setSelectedOrderForDetail(null)}
-                className="flex size-7 items-center justify-center rounded-full text-destructive hover:bg-destructive/10"
-              >
-                <X className="size-4" />
-              </button>
-            </div>
+      <Dialog open={!!selectedOrderForDetail} onOpenChange={(open) => !open && setSelectedOrderForDetail(null)}>
+        {selectedOrderForDetail && (
+          <DialogContent className="max-w-md p-5 bg-card">
+            <DialogHeader className="pb-2 border-b border-border">
+              <span className="text-xs font-mono font-bold text-foreground">
+                {selectedOrderForDetail.orderNumber}
+              </span>
+              <DialogTitle className="text-sm font-bold">
+                {selectedOrderForDetail.customerName}&apos;s Order Receipt
+              </DialogTitle>
+            </DialogHeader>
 
-            <div className="my-4 flex flex-col gap-3 text-xs">
+            <div className="my-2 flex flex-col gap-3 text-xs">
               <div className="flex justify-between text-muted-foreground">
                 <span>Location:</span>
                 <span className="font-semibold text-foreground">{selectedOrderForDetail.tableNumber}</span>
@@ -777,10 +748,10 @@ export function ActivityView({
             >
               Close Receipt
             </Button>
-          </div>
-        </div>
-      )}
-    </div>
+          </DialogContent>
+        )}
+      </Dialog>
+    </Tabs>
   )
 }
 
@@ -790,9 +761,9 @@ function TableCard({ table, onClick }: { table: POSTable; onClick: () => void })
   const isReserved = table.status === "Reserved"
 
   return (
-    <div
+    <Card
       onClick={onClick}
-      className={`flex flex-col items-center justify-between gap-1.5 rounded-md border p-3 text-center transition-all cursor-pointer shadow-2xs ${
+      className={`flex flex-col items-center justify-between gap-1.5 p-3 text-center transition-all cursor-pointer shadow-none ${
         isServed
           ? "border-primary bg-primary/10"
           : isReserved
@@ -800,36 +771,33 @@ function TableCard({ table, onClick }: { table: POSTable; onClick: () => void })
           : "border-border bg-muted/20 hover:border-primary/50"
       }`}
     >
-      {/* Table Badge Pill */}
-      <span
-        className={`rounded-full px-3 py-1 text-xs font-bold ${
-          isServed
-            ? "bg-primary text-primary-foreground"
-            : isReserved
-            ? "bg-destructive text-destructive-foreground"
-            : "bg-muted text-muted-foreground border border-border"
-        }`}
-      >
-        {table.name}
-      </span>
+      <CardContent className="p-0 flex flex-col items-center justify-between w-full h-full gap-1.5">
+        {/* Table Badge Pill */}
+        <Badge
+          variant={isServed ? "default" : isReserved ? "destructive" : "outline"}
+          className="px-3 py-1 text-xs font-bold"
+        >
+          {table.name}
+        </Badge>
 
-      {/* Guest / Customer Info */}
-      <div className="flex flex-col my-1">
-        {isServed ? (
-          <span className="text-xs font-bold text-foreground truncate max-w-[100px]">
-            {table.customerName}: {table.guestCount} Guests
-          </span>
-        ) : isReserved ? (
-          <span className="text-xs font-bold text-destructive truncate max-w-[100px]">
-            {table.customerName}: {table.guestCount} Guests
-          </span>
-        ) : (
-          <span className="text-xs font-medium text-muted-foreground">0 Guest</span>
-        )}
-      </div>
+        {/* Guest / Customer Info */}
+        <div className="flex flex-col my-1">
+          {isServed ? (
+            <span className="text-xs font-bold text-foreground truncate max-w-[100px]">
+              {table.customerName}: {table.guestCount} Guests
+            </span>
+          ) : isReserved ? (
+            <span className="text-xs font-bold text-destructive truncate max-w-[100px]">
+              {table.customerName}: {table.guestCount} Guests
+            </span>
+          ) : (
+            <span className="text-xs font-medium text-muted-foreground">0 Guest</span>
+          )}
+        </div>
 
-      {/* Time */}
-      <span className="text-[10px] font-mono text-muted-foreground">{table.time || "--:--"}</span>
-    </div>
+        {/* Time */}
+        <span className="text-[10px] font-mono text-muted-foreground">{table.time || "--:--"}</span>
+      </CardContent>
+    </Card>
   )
 }

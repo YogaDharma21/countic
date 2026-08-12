@@ -16,6 +16,10 @@ import {
 } from "lucide-react"
 import { OrderItem } from "@/lib/db"
 import { Button } from "@/components/ui/button"
+import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card"
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem, SelectGroup } from "@/components/ui/select"
+import { Input } from "@/components/ui/input"
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 
 interface OrderCartPanelProps {
   items: OrderItem[]
@@ -89,18 +93,18 @@ export function OrderCartPanel({
   }
 
   return (
-    <div className="flex h-full flex-col justify-between bg-card p-4 sm:p-5 border-l border-border">
+    <Card className="flex h-full flex-col justify-between bg-card p-4 sm:p-5 border-l border-border rounded-none shadow-none">
       {/* Top Header & Customer Info */}
       <div className="flex flex-col gap-4">
-        <div className="flex items-center justify-between">
+        <CardHeader className="p-0 flex flex-row items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="flex size-9 items-center justify-center rounded-md bg-muted text-muted-foreground">
               <Receipt className="size-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-foreground leading-tight">
+              <CardTitle className="text-base font-bold leading-tight">
                 {customerName || "Customer's Name"}
-              </h2>
+              </CardTitle>
               <div className="text-xs text-muted-foreground">
                 Order Number: {orderNumber || "#000"}
               </div>
@@ -108,63 +112,80 @@ export function OrderCartPanel({
           </div>
 
           <div className="flex items-center gap-1">
-            <button
+            <Button
+              variant="outline"
+              size="icon-sm"
               onClick={() => {
                 setTempCustomerName(customerName)
                 setTempOrderNumber(orderNumber)
                 setIsEditingCustomer(true)
               }}
-              className="flex size-8 items-center justify-center rounded-md border border-border bg-background text-foreground hover:bg-muted"
               title="Edit customer name / order #"
+              className="rounded-md"
             >
               <Pencil className="size-3.5" />
-            </button>
+            </Button>
             {onCloseMobileCart && (
-              <button
+              <Button
+                variant="outline"
+                size="icon-sm"
                 onClick={onCloseMobileCart}
-                className="flex lg:hidden size-8 items-center justify-center rounded-md border border-border bg-background text-foreground hover:bg-muted"
+                className="lg:hidden rounded-md"
               >
                 <X className="size-4" />
-              </button>
+              </Button>
             )}
           </div>
-        </div>
+        </CardHeader>
 
-        {/* Table & Order Type Selectors */}
+        {/* Table & Order Type Selectors using shadcn Select */}
         <div className="grid grid-cols-2 gap-2.5">
-          <select
+          <Select
             value={tableNumber}
-            onChange={(e) => onUpdateCartDetails({ tableNumber: e.target.value })}
-            className="w-full rounded-md border border-border bg-muted/40 px-3 py-2 text-xs font-semibold text-foreground outline-none transition-colors focus:border-primary"
+            onValueChange={(val) => val && onUpdateCartDetails({ tableNumber: val })}
           >
-            <option value="Select Table">Select Table</option>
-            <option value="Table 01">Table 01</option>
-            <option value="Table 02">Table 02</option>
-            <option value="Table 03">Table 03</option>
-            <option value="Table 04">Table 04</option>
-            <option value="Table 05">Table 05</option>
-            <option value="Table 06">Table 06</option>
-            <option value="Takeaway Bar">Takeaway Bar</option>
-          </select>
+            <SelectTrigger className="text-xs font-semibold bg-muted/40 h-9">
+              <SelectValue placeholder="Select Table" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectItem value="Select Table">Select Table</SelectItem>
+                <SelectItem value="Table 01">Table 01</SelectItem>
+                <SelectItem value="Table 02">Table 02</SelectItem>
+                <SelectItem value="Table 03">Table 03</SelectItem>
+                <SelectItem value="Table 04">Table 04</SelectItem>
+                <SelectItem value="Table 05">Table 05</SelectItem>
+                <SelectItem value="Table 06">Table 06</SelectItem>
+                <SelectItem value="Takeaway Bar">Takeaway Bar</SelectItem>
+              </SelectGroup>
+            </SelectContent>
+          </Select>
 
-          <select
+          <Select
             value={orderType}
-            onChange={(e) =>
+            onValueChange={(val) =>
+              val &&
               onUpdateCartDetails({
-                orderType: e.target.value as "Dine In" | "Take Away" | "Delivery",
+                orderType: val as "Dine In" | "Take Away" | "Delivery",
               })
             }
-            className="w-full rounded-md border border-border bg-muted/40 px-3 py-2 text-xs font-semibold text-foreground outline-none transition-colors focus:border-primary"
           >
-            <option value="Dine In">Dine In</option>
-            <option value="Take Away">Take Away</option>
-            <option value="Delivery">Delivery</option>
-          </select>
+            <SelectTrigger className="text-xs font-semibold bg-muted/40 h-9">
+              <SelectValue placeholder="Order Type" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectItem value="Dine In">Dine In</SelectItem>
+                <SelectItem value="Take Away">Take Away</SelectItem>
+                <SelectItem value="Delivery">Delivery</SelectItem>
+              </SelectGroup>
+            </SelectContent>
+          </Select>
         </div>
       </div>
 
       {/* Cart Items List */}
-      <div className="my-4 flex-1 overflow-y-auto pr-1">
+      <CardContent className="p-0 my-4 flex-1 overflow-y-auto pr-1">
         {items.length === 0 ? (
           <div className="flex h-48 flex-col items-center justify-center text-center text-muted-foreground">
             <Receipt className="size-10 stroke-1 opacity-40" />
@@ -199,53 +220,61 @@ export function OrderCartPanel({
 
                 {/* Controls */}
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <button
+                  <Button
+                    variant="outline"
+                    size="icon-sm"
                     onClick={() => {
                       setEditingNoteItemId(item.id)
                       setNoteText(item.notes || "")
                     }}
-                    className="flex size-6 items-center justify-center rounded-md border border-border bg-background text-foreground hover:bg-muted"
                     title="Edit Item Notes"
+                    className="size-6 p-0"
                   >
                     <FileText className="size-3" />
-                  </button>
+                  </Button>
 
-                  <button
+                  <Button
+                    variant="outline"
+                    size="icon-sm"
                     onClick={() => onUpdateQuantity(item.id, -1)}
-                    className="flex size-6 items-center justify-center rounded-md border border-border bg-background text-foreground hover:bg-muted"
+                    className="size-6 p-0"
                   >
                     <Minus className="size-3" />
-                  </button>
+                  </Button>
 
                   <span className="w-5 text-center text-xs font-bold text-foreground">
                     {item.quantity}
                   </span>
 
-                  <button
+                  <Button
+                    variant="outline"
+                    size="icon-sm"
                     onClick={() => onUpdateQuantity(item.id, 1)}
-                    className="flex size-6 items-center justify-center rounded-md border border-border bg-background text-foreground hover:bg-muted"
+                    className="size-6 p-0"
                   >
                     <Plus className="size-3" />
-                  </button>
+                  </Button>
 
-                  <button
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
                     onClick={() => onRemoveItem(item.id)}
-                    className="flex size-6 items-center justify-center rounded-md text-destructive hover:bg-destructive/10 ml-0.5"
+                    className="size-6 p-0 text-destructive hover:bg-destructive/10"
                     title="Remove item"
                   >
                     <Trash2 className="size-3" />
-                  </button>
+                  </Button>
                 </div>
               </div>
             ))}
           </div>
         )}
-      </div>
+      </CardContent>
 
       {/* Cart Summary & Payment Actions */}
-      <div className="flex flex-col gap-3 border-t border-dashed border-border pt-4">
+      <CardFooter className="p-0 flex flex-col gap-3 border-t border-dashed border-border pt-4">
         {/* Pricing Calculation */}
-        <div className="flex flex-col gap-1.5 text-xs text-muted-foreground">
+        <div className="w-full flex flex-col gap-1.5 text-xs text-muted-foreground">
           <div className="flex justify-between">
             <span>Subtotal</span>
             <span className="font-semibold text-foreground">${subtotal.toFixed(2)}</span>
@@ -271,34 +300,32 @@ export function OrderCartPanel({
         </div>
 
         {/* TOTAL */}
-        <div className="flex items-center justify-between border-t border-border pt-2">
+        <div className="w-full flex items-center justify-between border-t border-border pt-2">
           <span className="text-sm font-bold text-foreground">TOTAL</span>
           <span className="text-lg font-extrabold text-foreground">${total.toFixed(2)}</span>
         </div>
 
         {/* Promo Code & Payment Buttons */}
-        <div className="grid grid-cols-2 gap-2">
-          <button
+        <div className="w-full grid grid-cols-2 gap-2">
+          <Button
+            variant={promoCode ? "secondary" : "outline"}
             onClick={onOpenPromoModal}
-            className={`flex items-center justify-center gap-1.5 rounded-md border px-3 py-2 text-xs font-semibold transition-colors ${
-              promoCode
-                ? "border-primary bg-primary/10 text-primary"
-                : "border-border bg-muted/30 text-foreground hover:bg-muted"
-            }`}
+            className="flex items-center justify-center gap-1.5 text-xs font-semibold"
           >
             <Ticket className="size-3.5" />
             <span className="truncate">{promoCode ? "Promo Applied" : "Add Promo"}</span>
-          </button>
+          </Button>
 
-          <button
+          <Button
+            variant="secondary"
             onClick={onOpenPaymentModal}
-            className="flex items-center justify-center gap-1.5 rounded-md border border-border bg-secondary px-3 py-2 text-xs font-bold text-secondary-foreground hover:bg-muted"
+            className="flex items-center justify-center gap-1.5 text-xs font-bold"
           >
             {selectedPaymentMethod === "QRIS" && <QrCode className="size-3.5" />}
             {selectedPaymentMethod === "Card" && <CreditCard className="size-3.5" />}
             {selectedPaymentMethod === "Cash" && <DollarSign className="size-3.5" />}
             <span>{selectedPaymentMethod}</span>
-          </button>
+          </Button>
         </div>
 
         {/* Place Order Button */}
@@ -309,68 +336,68 @@ export function OrderCartPanel({
         >
           Place Order
         </Button>
-      </div>
+      </CardFooter>
 
       {/* Edit Customer Modal */}
-      {isEditingCustomer && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-sm rounded-md border border-border bg-card p-5 shadow-xl">
-            <h3 className="text-sm font-bold text-foreground mb-3">Edit Customer & Order</h3>
-            <div className="flex flex-col gap-3 text-xs">
-              <div>
-                <label className="text-muted-foreground font-medium mb-1 block">Customer Name</label>
-                <input
-                  type="text"
-                  value={tempCustomerName}
-                  onChange={(e) => setTempCustomerName(e.target.value)}
-                  className="w-full rounded-md border border-border bg-muted/40 p-2 text-foreground outline-none focus:border-primary"
-                />
-              </div>
-              <div>
-                <label className="text-muted-foreground font-medium mb-1 block">Order Number</label>
-                <input
-                  type="text"
-                  value={tempOrderNumber}
-                  onChange={(e) => setTempOrderNumber(e.target.value)}
-                  className="w-full rounded-md border border-border bg-muted/40 p-2 text-foreground outline-none focus:border-primary"
-                />
-              </div>
+      <Dialog open={isEditingCustomer} onOpenChange={setIsEditingCustomer}>
+        <DialogContent className="max-w-sm p-5 bg-card">
+          <DialogHeader>
+            <DialogTitle className="text-sm font-bold">Edit Customer & Order</DialogTitle>
+          </DialogHeader>
+          <div className="flex flex-col gap-3 text-xs">
+            <div>
+              <label className="text-muted-foreground font-medium mb-1 block">Customer Name</label>
+              <Input
+                type="text"
+                value={tempCustomerName}
+                onChange={(e) => setTempCustomerName(e.target.value)}
+                className="text-xs"
+              />
             </div>
-            <div className="mt-4 flex justify-end gap-2">
-              <Button variant="outline" size="sm" onClick={() => setIsEditingCustomer(false)}>
-                Cancel
-              </Button>
-              <Button size="sm" onClick={handleSaveCustomerInfo} className="bg-primary text-primary-foreground hover:bg-primary/90">
-                Save
-              </Button>
+            <div>
+              <label className="text-muted-foreground font-medium mb-1 block">Order Number</label>
+              <Input
+                type="text"
+                value={tempOrderNumber}
+                onChange={(e) => setTempOrderNumber(e.target.value)}
+                className="text-xs"
+              />
             </div>
           </div>
-        </div>
-      )}
+          <div className="mt-4 flex justify-end gap-2">
+            <Button variant="outline" size="sm" onClick={() => setIsEditingCustomer(false)}>
+              Cancel
+            </Button>
+            <Button size="sm" onClick={handleSaveCustomerInfo} className="bg-primary text-primary-foreground hover:bg-primary/90">
+              Save
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* Edit Note Modal */}
-      {editingNoteItemId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-sm rounded-md border border-border bg-card p-5 shadow-xl">
-            <h3 className="text-sm font-bold text-foreground mb-3">Edit Item Note</h3>
-            <textarea
-              value={noteText}
-              onChange={(e) => setNoteText(e.target.value)}
-              placeholder="e.g. Extra sauce, no sugar..."
-              className="w-full rounded-md border border-border bg-muted/40 p-2.5 text-xs text-foreground outline-none focus:border-primary"
-              rows={3}
-            />
-            <div className="mt-4 flex justify-end gap-2">
-              <Button variant="outline" size="sm" onClick={() => setEditingNoteItemId(null)}>
-                Cancel
-              </Button>
-              <Button size="sm" onClick={handleSaveNote} className="bg-primary text-primary-foreground hover:bg-primary/90">
-                Save Note
-              </Button>
-            </div>
+      <Dialog open={!!editingNoteItemId} onOpenChange={(open) => !open && setEditingNoteItemId(null)}>
+        <DialogContent className="max-w-sm p-5 bg-card">
+          <DialogHeader>
+            <DialogTitle className="text-sm font-bold">Edit Item Note</DialogTitle>
+          </DialogHeader>
+          <textarea
+            value={noteText}
+            onChange={(e) => setNoteText(e.target.value)}
+            placeholder="e.g. Extra sauce, no sugar..."
+            className="w-full rounded-md border border-border bg-muted/40 p-2.5 text-xs text-foreground outline-none focus:border-primary"
+            rows={3}
+          />
+          <div className="mt-4 flex justify-end gap-2">
+            <Button variant="outline" size="sm" onClick={() => setEditingNoteItemId(null)}>
+              Cancel
+            </Button>
+            <Button size="sm" onClick={handleSaveNote} className="bg-primary text-primary-foreground hover:bg-primary/90">
+              Save Note
+            </Button>
           </div>
-        </div>
-      )}
-    </div>
+        </DialogContent>
+      </Dialog>
+    </Card>
   )
 }

@@ -1,7 +1,14 @@
 "use client"
 
-import { QrCode, CreditCard, DollarSign, X, CheckCircle2 } from "lucide-react"
+import { QrCode, CreditCard, DollarSign, CheckCircle2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
 
 interface PaymentModalProps {
   isOpen: boolean
@@ -20,8 +27,6 @@ export function PaymentModal({
   onSelectMethod,
   onConfirmPayment,
 }: PaymentModalProps) {
-  if (!isOpen) return null
-
   const METHODS = [
     { id: "QRIS", label: "QRIS / E-Wallet", icon: <QrCode className="size-5" />, desc: "Scan QR with any banking app" },
     { id: "Cash", label: "Cash Payment", icon: <DollarSign className="size-5" />, desc: "Pay with physical cash" },
@@ -29,61 +34,53 @@ export function PaymentModal({
   ]
 
   return (
-    <div
-      onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs"
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-md border border-border bg-card p-5 shadow-xl animate-in zoom-in-95 duration-150"
-      >
-        <div className="flex items-center justify-between border-b border-border pb-3">
-          <h3 className="text-sm font-bold text-foreground">Select Payment Method</h3>
-          <button
-            onClick={onClose}
-            className="flex size-7 items-center justify-center rounded-full text-destructive hover:bg-destructive/10"
-          >
-            <X className="size-4" />
-          </button>
-        </div>
+    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="max-w-md p-5 bg-card">
+        <DialogHeader className="pb-2 border-b border-border">
+          <DialogTitle className="text-sm font-bold">Select Payment Method</DialogTitle>
+        </DialogHeader>
 
-        <div className="mt-4 flex flex-col gap-3">
-          <div className="rounded-md bg-muted p-3 text-center border border-border">
-            <span className="text-xs font-semibold text-muted-foreground block">Total Amount Due</span>
-            <span className="text-2xl font-extrabold text-foreground">
-              ${totalAmount.toFixed(2)}
-            </span>
-          </div>
+        <div className="mt-2 flex flex-col gap-3">
+          <Card className="bg-muted p-3 text-center border border-border shadow-none">
+            <CardContent className="p-0">
+              <span className="text-xs font-semibold text-muted-foreground block">Total Amount Due</span>
+              <span className="text-2xl font-extrabold text-foreground">
+                ${totalAmount.toFixed(2)}
+              </span>
+            </CardContent>
+          </Card>
 
           <div className="flex flex-col gap-2.5">
             {METHODS.map((m) => {
               const isSelected = selectedMethod === m.id
               return (
-                <div
+                <Card
                   key={m.id}
                   onClick={() => onSelectMethod(m.id)}
-                  className={`flex items-center justify-between rounded-md border p-3 transition-colors cursor-pointer ${
+                  className={`flex items-center justify-between p-3 transition-colors cursor-pointer border shadow-none ${
                     isSelected
                       ? "border-primary bg-primary/10"
                       : "border-border bg-card hover:bg-muted/40"
                   }`}
                 >
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={`flex size-9 items-center justify-center rounded-md ${
-                        isSelected ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
-                      }`}
-                    >
-                      {m.icon}
+                  <CardContent className="p-0 flex items-center justify-between w-full">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className={`flex size-9 items-center justify-center rounded-md ${
+                          isSelected ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
+                        }`}
+                      >
+                        {m.icon}
+                      </div>
+                      <div>
+                        <div className="text-xs font-bold text-foreground">{m.label}</div>
+                        <div className="text-[11px] text-muted-foreground">{m.desc}</div>
+                      </div>
                     </div>
-                    <div>
-                      <div className="text-xs font-bold text-foreground">{m.label}</div>
-                      <div className="text-[11px] text-muted-foreground">{m.desc}</div>
-                    </div>
-                  </div>
 
-                  {isSelected && <CheckCircle2 className="size-4 text-primary" />}
-                </div>
+                    {isSelected && <CheckCircle2 className="size-4 text-primary" />}
+                  </CardContent>
+                </Card>
               )
             })}
           </div>
@@ -105,7 +102,7 @@ export function PaymentModal({
             Confirm & Complete (${totalAmount.toFixed(2)})
           </Button>
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   )
 }

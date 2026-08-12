@@ -8,10 +8,17 @@ import {
   Users,
   Settings,
   LogOut,
-  X,
   ChevronDown,
 } from "lucide-react"
 import { CashierProfile } from "@/lib/db"
+import { Button } from "@/components/ui/button"
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+} from "@/components/ui/sheet"
 
 interface SideDrawerNavProps {
   isOpen: boolean
@@ -30,8 +37,6 @@ export function SideDrawerNav({
   onClose,
   onLogout,
 }: SideDrawerNavProps) {
-  if (!isOpen) return null
-
   const NAV_ITEMS = [
     { id: "pos", label: "Point of Sales", icon: <ShoppingBag className="size-4" /> },
     { id: "activity", label: "Activity", icon: <TrendingUp className="size-4" /> },
@@ -42,39 +47,28 @@ export function SideDrawerNav({
   ] as const
 
   return (
-    <div className="fixed inset-0 z-50 flex">
-      {/* Backdrop */}
-      <div
-        onClick={onClose}
-        className="fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
-      />
+    <Sheet open={isOpen} onOpenChange={(open) => !open && onClose()}>
+      <SheetContent side="left" className="w-72 p-5 flex flex-col justify-between bg-card border-r border-border">
+        <SheetHeader className="sr-only">
+          <SheetTitle>Navigation Menu</SheetTitle>
+          <SheetDescription>Main application section navigation</SheetDescription>
+        </SheetHeader>
 
-      {/* Drawer Content */}
-      <aside className="relative z-10 flex w-72 flex-col justify-between border-r border-border bg-card p-5 shadow-2xl animate-in slide-in-from-left duration-200">
-        {/* Top Section: User Profile & Close */}
-        <div className="flex flex-col gap-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <img
-                src={cashier.avatarUrl}
-                alt={cashier.name}
-                className="size-10 rounded-full object-cover ring-2 ring-border"
-              />
-              <div className="flex flex-col">
-                <div className="flex items-center gap-1">
-                  <span className="text-sm font-bold text-foreground">{cashier.name}</span>
-                  <ChevronDown className="size-3.5 text-muted-foreground" />
-                </div>
-                <span className="text-xs text-muted-foreground">{cashier.role}</span>
+        {/* Top Section: User Profile & Nav */}
+        <div className="flex flex-col gap-6 pt-2">
+          <div className="flex items-center gap-3 border-b border-border pb-4">
+            <img
+              src={cashier.avatarUrl}
+              alt={cashier.name}
+              className="size-10 rounded-full object-cover ring-2 ring-border"
+            />
+            <div className="flex flex-col">
+              <div className="flex items-center gap-1">
+                <span className="text-sm font-bold text-foreground">{cashier.name}</span>
+                <ChevronDown className="size-3.5 text-muted-foreground" />
               </div>
+              <span className="text-xs text-muted-foreground">{cashier.role}</span>
             </div>
-
-            <button
-              onClick={onClose}
-              className="flex size-7 items-center justify-center rounded-full text-destructive hover:bg-destructive/10"
-            >
-              <X className="size-4" />
-            </button>
           </div>
 
           {/* Navigation Links */}
@@ -82,13 +76,14 @@ export function SideDrawerNav({
             {NAV_ITEMS.map((item) => {
               const isActive = activeTab === item.id
               return (
-                <button
+                <Button
                   key={item.id}
+                  variant={isActive ? "default" : "ghost"}
                   onClick={() => {
                     onSelectTab(item.id)
                     onClose()
                   }}
-                  className={`flex items-center gap-3 rounded-md px-3.5 py-2.5 text-xs font-semibold transition-all ${
+                  className={`flex w-full items-center justify-start gap-3 px-3.5 py-2.5 text-xs font-semibold ${
                     isActive
                       ? "bg-primary text-primary-foreground shadow-xs"
                       : "text-foreground hover:bg-muted"
@@ -96,7 +91,7 @@ export function SideDrawerNav({
                 >
                   {item.icon}
                   <span>{item.label}</span>
-                </button>
+                </Button>
               )
             })}
           </nav>
@@ -104,17 +99,18 @@ export function SideDrawerNav({
 
         {/* Bottom Section: Log Out */}
         <div className="border-t border-border pt-4">
-          <button
+          <Button
+            variant="outline"
             onClick={onLogout}
-            className="flex w-full items-center justify-between rounded-md bg-muted/40 p-3 text-xs font-bold text-foreground hover:bg-destructive/10 hover:text-destructive transition-colors"
+            className="flex w-full items-center justify-between p-3 text-xs font-bold text-foreground hover:bg-destructive/10 hover:text-destructive border-border"
           >
             <span>Log Out</span>
-            <div className="flex size-7 items-center justify-center rounded-full bg-destructive text-destructive-foreground">
-              <LogOut className="size-3.5" />
+            <div className="flex size-6 items-center justify-center rounded-full bg-destructive text-destructive-foreground">
+              <LogOut className="size-3" />
             </div>
-          </button>
+          </Button>
         </div>
-      </aside>
-    </div>
+      </SheetContent>
+    </Sheet>
   )
 }
