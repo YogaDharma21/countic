@@ -30,7 +30,7 @@ export function PricingSection() {
         </div>
 
         {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch pt-4">
           {/* Plan 1: Starter */}
           <Card className="border-border/80 bg-card flex flex-col justify-between shadow-xs">
             <CardHeader className="p-6">
@@ -76,9 +76,9 @@ export function PricingSection() {
           </Card>
 
           {/* Plan 2: Pro (Featured) */}
-          <Card className="border-2 border-foreground bg-card flex flex-col justify-between shadow-xl relative">
-            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-              <Badge className="bg-foreground text-background font-mono text-[10px] uppercase font-bold tracking-widest px-3 py-0.5">
+          <Card className="border-2 border-foreground bg-card flex flex-col justify-between shadow-xl relative overflow-visible">
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-10">
+              <Badge className="bg-foreground text-background font-mono text-[10px] uppercase font-bold tracking-widest px-3 py-0.5 shadow-sm">
                 Most Popular
               </Badge>
             </div>
