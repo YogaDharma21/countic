@@ -40,8 +40,23 @@ export interface Order {
   promoCode?: string
   paymentMethod: string
   status: "On Kitchen Hand" | "All Done" | "To be Served" | "Completed" | "Cancelled"
+  paymentStatus?: "Paid" | "Unpaid"
+  queueStatus?: "Active" | "Closed"
   createdAt: string
   time: string
+  dateStr?: string
+}
+
+export interface POSTable {
+  id: string
+  name: string
+  floor: "1st Floor" | "2nd Floor" | "3rd Floor"
+  capacity: 2 | 4 | 12
+  guestCount: number
+  customerName?: string
+  time?: string
+  status: "Available" | "Served" | "Reserved"
+  orderNumber?: string
 }
 
 export interface Promo {
@@ -191,149 +206,267 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
 ]
 
+export const INITIAL_TABLES: POSTable[] = [
+  // 1st Floor - 2 Persons
+  { id: "t-01", name: "T-01", floor: "1st Floor", capacity: 2, guestCount: 2, customerName: "Sharon", time: "09:00 AM", status: "Served", orderNumber: "#001" },
+  { id: "t-02", name: "T-02", floor: "1st Floor", capacity: 2, guestCount: 0, time: "--:--", status: "Available" },
+  { id: "t-03", name: "T-03", floor: "1st Floor", capacity: 2, guestCount: 2, customerName: "Billie", time: "09:00 AM", status: "Served", orderNumber: "#003" },
+  { id: "t-04", name: "T-04", floor: "1st Floor", capacity: 2, guestCount: 1, customerName: "Mike", time: "09:00 AM", status: "Served", orderNumber: "#004" },
+  { id: "t-05", name: "T-05", floor: "1st Floor", capacity: 2, guestCount: 0, time: "--:--", status: "Available" },
+  { id: "t-06", name: "T-06", floor: "1st Floor", capacity: 2, guestCount: 0, time: "--:--", status: "Available" },
+  
+  // 1st Floor - 4 Persons
+  { id: "t-07", name: "T-07", floor: "1st Floor", capacity: 4, guestCount: 0, time: "--:--", status: "Available" },
+  { id: "t-08", name: "T-08", floor: "1st Floor", capacity: 4, guestCount: 3, customerName: "Hyacinth", time: "01:00 PM", status: "Reserved" },
+  { id: "t-09", name: "T-09", floor: "1st Floor", capacity: 4, guestCount: 0, time: "--:--", status: "Available" },
+  { id: "t-10", name: "T-10", floor: "1st Floor", capacity: 4, guestCount: 4, customerName: "Justin", time: "09:30 AM", status: "Served", orderNumber: "#007" },
+  
+  // 1st Floor - Max 12 Persons
+  { id: "t-11", name: "T-11", floor: "1st Floor", capacity: 12, guestCount: 0, time: "--:--", status: "Available" },
+  { id: "t-12", name: "T-12", floor: "1st Floor", capacity: 12, guestCount: 5, customerName: "Clark", time: "09:00 AM", status: "Served" },
+  { id: "t-13", name: "T-13", floor: "1st Floor", capacity: 12, guestCount: 10, customerName: "Meera", time: "01:00 PM", status: "Reserved" },
+  { id: "t-14", name: "T-14", floor: "1st Floor", capacity: 12, guestCount: 0, time: "--:--", status: "Available" },
+  { id: "t-15", name: "T-15", floor: "1st Floor", capacity: 12, guestCount: 0, time: "--:--", status: "Available" },
+  { id: "t-16", name: "T-16", floor: "1st Floor", capacity: 12, guestCount: 12, customerName: "Wendy", time: "02:00 PM", status: "Reserved" },
+
+  // 2nd Floor
+  { id: "t-201", name: "T-21", floor: "2nd Floor", capacity: 2, guestCount: 0, time: "--:--", status: "Available" },
+  { id: "t-202", name: "T-22", floor: "2nd Floor", capacity: 4, guestCount: 3, customerName: "Alex", time: "11:00 AM", status: "Served" },
+  { id: "t-203", name: "T-23", floor: "2nd Floor", capacity: 12, guestCount: 8, customerName: "Team Lunch", time: "12:30 PM", status: "Reserved" },
+
+  // 3rd Floor
+  { id: "t-301", name: "T-31", floor: "3rd Floor", capacity: 4, guestCount: 0, time: "--:--", status: "Available" },
+  { id: "t-302", name: "T-32", floor: "3rd Floor", capacity: 12, guestCount: 0, time: "--:--", status: "Available" },
+]
+
 export const INITIAL_ORDERS: Order[] = [
+  {
+    id: "ord-006",
+    orderNumber: "#006",
+    customerName: "Francois",
+    tableNumber: "Table: 06",
+    orderType: "Dine In",
+    items: [
+      { id: "it-1", productId: "prod-1", name: "Beef Crowich", price: 5.5, image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&auto=format&fit=crop&q=80", quantity: 2 },
+      { id: "it-2", productId: "prod-9", name: "Sliced Black Forest", price: 5.0, image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&auto=format&fit=crop&q=80", quantity: 1 },
+      { id: "it-3", productId: "prod-10", name: "Solo Floss Bread", price: 4.5, image: "https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=400&auto=format&fit=crop&q=80", quantity: 1 },
+    ],
+    subtotal: 20.0,
+    tax: 0,
+    discount: 0,
+    total: 20.0,
+    paymentMethod: "QRIS",
+    status: "On Kitchen Hand",
+    paymentStatus: "Paid",
+    queueStatus: "Active",
+    createdAt: "2024-05-29T09:15:00.000Z",
+    time: "09:15 AM",
+    dateStr: "Wed, 29 May 2024",
+  },
   {
     id: "ord-005",
     orderNumber: "#005",
-    customerName: "Eloise's Order",
-    tableNumber: "Table 05",
+    customerName: "Eloise",
+    tableNumber: "Table: 05",
     orderType: "Dine In",
     items: [
-      {
-        id: "item-1",
-        productId: "prod-1",
-        name: "Beef Crowich",
-        price: 5.5,
-        image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&auto=format&fit=crop&q=80",
-        quantity: 1,
-        notes: "Extra beef slice please",
-      },
-      {
-        id: "item-2",
-        productId: "prod-9",
-        name: "Sliced Black Forest",
-        price: 5.0,
-        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&auto=format&fit=crop&q=80",
-        quantity: 2,
-      },
-      {
-        id: "item-3",
-        productId: "prod-10",
-        name: "Solo Floss Bread",
-        price: 4.5,
-        image: "https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=400&auto=format&fit=crop&q=80",
-        quantity: 1,
-      },
+      { id: "item-1", productId: "prod-1", name: "Beef Crowich", price: 5.5, image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&auto=format&fit=crop&q=80", quantity: 1, notes: "Extra beef slice please" },
+      { id: "item-2", productId: "prod-9", name: "Sliced Black Forest", price: 5.0, image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&auto=format&fit=crop&q=80", quantity: 2 },
+      { id: "item-3", productId: "prod-10", name: "Solo Floss Bread", price: 4.5, image: "https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=400&auto=format&fit=crop&q=80", quantity: 1 },
     ],
     subtotal: 20.0,
-    tax: 2.0,
-    discount: 1.0,
-    total: 21.0,
+    tax: 0,
+    discount: 0.65,
+    total: 19.35,
     promoCode: "SWEET10",
     paymentMethod: "QRIS",
-    status: "On Kitchen Hand",
-    createdAt: new Date().toISOString(),
-    time: "07:59 AM",
+    status: "Completed",
+    paymentStatus: "Paid",
+    queueStatus: "Closed",
+    createdAt: "2024-05-29T09:00:00.000Z",
+    time: "09:00 AM",
+    dateStr: "Wed, 29 May 2024",
   },
   {
     id: "ord-004",
     orderNumber: "#004",
     customerName: "Mike",
-    tableNumber: "Table 04",
+    tableNumber: "Table: 04",
     orderType: "Dine In",
     items: [
-      {
-        id: "item-4",
-        productId: "prod-2",
-        name: "Buttermelt Croissant",
-        price: 4.0,
-        image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&auto=format&fit=crop&q=80",
-        quantity: 2,
-      },
+      { id: "item-4", productId: "prod-1", name: "Beef Crowich", price: 5.5, image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&auto=format&fit=crop&q=80", quantity: 1 },
+      { id: "item-4b", productId: "prod-7", name: "Grains Pan Bread", price: 4.5, image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&auto=format&fit=crop&q=80", quantity: 1 },
+      { id: "item-4c", productId: "prod-5", name: "Cheezy Sourdough", price: 4.5, image: "https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?w=400&auto=format&fit=crop&q=80", quantity: 1 },
+      { id: "item-4d", productId: "prod-9", name: "Sliced Black Forest", price: 5.0, image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&auto=format&fit=crop&q=80", quantity: 1 },
     ],
-    subtotal: 8.0,
-    tax: 0.8,
+    subtotal: 25.0,
+    tax: 0,
     discount: 0,
-    total: 8.8,
+    total: 25.0,
     paymentMethod: "Cash",
     status: "On Kitchen Hand",
-    createdAt: new Date().toISOString(),
-    time: "10:00 AM",
+    paymentStatus: "Paid",
+    queueStatus: "Active",
+    createdAt: "2024-05-29T08:15:00.000Z",
+    time: "08:15 AM",
+    dateStr: "Wed, 29 May 2024",
   },
   {
     id: "ord-003",
     orderNumber: "#003",
     customerName: "Billie",
-    tableNumber: "Table 03",
+    tableNumber: "Table: 03",
     orderType: "Take Away",
     items: [
-      {
-        id: "item-5",
-        productId: "prod-3",
-        name: "Cereal Cream Donut",
-        price: 2.45,
-        image: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=400&auto=format&fit=crop&q=80",
-        quantity: 4,
-      },
+      { id: "item-5", productId: "prod-1", name: "Beef Crowich", price: 5.5, image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&auto=format&fit=crop&q=80", quantity: 1 },
+      { id: "item-5b", productId: "prod-3", name: "Cereal Cream Donut", price: 2.45, image: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=400&auto=format&fit=crop&q=80", quantity: 1 },
+      { id: "item-5c", productId: "prod-5", name: "Cheezy Sourdough", price: 4.5, image: "https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?w=400&auto=format&fit=crop&q=80", quantity: 1 },
     ],
-    subtotal: 9.8,
-    tax: 0.98,
+    subtotal: 31.5,
+    tax: 0,
     discount: 0,
-    total: 10.78,
+    total: 31.5,
     paymentMethod: "Card",
     status: "All Done",
-    createdAt: new Date().toISOString(),
+    paymentStatus: "Paid",
+    queueStatus: "Active",
+    createdAt: "2024-05-29T08:45:00.000Z",
     time: "08:45 AM",
+    dateStr: "Wed, 29 May 2024",
   },
+  // Additional Past History Records matching Image 3
   {
-    id: "ord-002",
-    orderNumber: "#002",
-    customerName: "Richard",
-    tableNumber: "Table 02",
-    orderType: "Dine In",
-    items: [
-      {
-        id: "item-6",
-        productId: "prod-4",
-        name: "Cheesy Cheesecake",
-        price: 3.75,
-        image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=400&auto=format&fit=crop&q=80",
-        quantity: 1,
-      },
-    ],
-    subtotal: 3.75,
-    tax: 0.38,
-    discount: 0,
-    total: 4.13,
-    paymentMethod: "QRIS",
-    status: "To be Served",
-    createdAt: new Date().toISOString(),
-    time: "08:15 AM",
-  },
-  {
-    id: "ord-001",
-    orderNumber: "#001",
-    customerName: "Sharon",
+    id: "hist-001",
+    orderNumber: "001",
+    customerName: "George",
     tableNumber: "Table 01",
     orderType: "Dine In",
-    items: [
-      {
-        id: "item-7",
-        productId: "prod-6",
-        name: "Egg Tart",
-        price: 3.25,
-        image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&auto=format&fit=crop&q=80",
-        quantity: 2,
-      },
-    ],
-    subtotal: 6.5,
-    tax: 0.65,
+    items: [],
+    subtotal: 35.0,
+    tax: 0,
     discount: 0,
-    total: 7.15,
-    paymentMethod: "Cash",
-    status: "On Kitchen Hand",
-    createdAt: new Date().toISOString(),
+    total: 35.0,
+    paymentMethod: "Card",
+    status: "Completed",
+    paymentStatus: "Paid",
+    queueStatus: "Closed",
+    createdAt: "2024-05-25T08:00:00.000Z",
     time: "08:00 AM",
+    dateStr: "25/05/2024",
+  },
+  {
+    id: "hist-002",
+    orderNumber: "002",
+    customerName: "Charlie",
+    tableNumber: "Table 02",
+    orderType: "Dine In",
+    items: [],
+    subtotal: 12.5,
+    tax: 0,
+    discount: 0,
+    total: 12.5,
+    paymentMethod: "Cash",
+    status: "Completed",
+    paymentStatus: "Paid",
+    queueStatus: "Closed",
+    createdAt: "2024-05-25T08:17:00.000Z",
+    time: "08:17 AM",
+    dateStr: "25/05/2024",
+  },
+  {
+    id: "hist-003",
+    orderNumber: "003",
+    customerName: "Hyacinth",
+    tableNumber: "Table 03",
+    orderType: "Dine In",
+    items: [],
+    subtotal: 15.25,
+    tax: 0,
+    discount: 0,
+    total: 15.25,
+    paymentMethod: "QRIS",
+    status: "Completed",
+    paymentStatus: "Paid",
+    queueStatus: "Closed",
+    createdAt: "2024-05-25T08:30:00.000Z",
+    time: "08:30 AM",
+    dateStr: "25/05/2024",
+  },
+  {
+    id: "hist-004",
+    orderNumber: "004",
+    customerName: "Francesca",
+    tableNumber: "Table 04",
+    orderType: "Dine In",
+    items: [],
+    subtotal: 22.1,
+    tax: 0,
+    discount: 0,
+    total: 22.1,
+    paymentMethod: "QRIS",
+    status: "Completed",
+    paymentStatus: "Paid",
+    queueStatus: "Closed",
+    createdAt: "2024-05-25T08:35:00.000Z",
+    time: "08:35 AM",
+    dateStr: "25/05/2024",
+  },
+  {
+    id: "hist-005",
+    orderNumber: "005",
+    customerName: "Eliza",
+    tableNumber: "Table 05",
+    orderType: "Dine In",
+    items: [],
+    subtotal: 12.25,
+    tax: 0,
+    discount: 0,
+    total: 12.25,
+    paymentMethod: "Cash",
+    status: "Cancelled",
+    paymentStatus: "Unpaid",
+    queueStatus: "Closed",
+    createdAt: "2024-05-25T08:42:00.000Z",
+    time: "08:42 AM",
+    dateStr: "25/05/2024",
+  },
+  {
+    id: "hist-006",
+    orderNumber: "006",
+    customerName: "Jelly",
+    tableNumber: "Table 06",
+    orderType: "Dine In",
+    items: [],
+    subtotal: 64.0,
+    tax: 0,
+    discount: 0,
+    total: 64.0,
+    paymentMethod: "Card",
+    status: "Completed",
+    paymentStatus: "Paid",
+    queueStatus: "Closed",
+    createdAt: "2024-05-25T09:00:00.000Z",
+    time: "09:00 AM",
+    dateStr: "25/05/2024",
+  },
+  {
+    id: "hist-007",
+    orderNumber: "007",
+    customerName: "Justin",
+    tableNumber: "Table 07",
+    orderType: "Dine In",
+    items: [],
+    subtotal: 21.5,
+    tax: 0,
+    discount: 0,
+    total: 21.5,
+    paymentMethod: "QRIS",
+    status: "Completed",
+    paymentStatus: "Paid",
+    queueStatus: "Closed",
+    createdAt: "2024-05-25T11:20:00.000Z",
+    time: "11:20 AM",
+    dateStr: "25/05/2024",
   },
 ]
 
@@ -347,6 +480,7 @@ export const DB_KEYS = {
   PRODUCTS: "pos_products_v1",
   CATEGORIES: "pos_categories_v1",
   ORDERS: "pos_orders_v1",
+  TABLES: "pos_tables_v1",
   CART: "pos_cart_v1",
   CASHIER: "pos_cashier_v1",
   PROMO: "pos_promo_v1",
@@ -373,7 +507,6 @@ class POSDatabase {
     if (!this.isBrowser) return
     try {
       localStorage.setItem(key, JSON.stringify(value))
-      // Trigger a custom event so subscribers across the app react instantly
       window.dispatchEvent(new CustomEvent("pos-db-change", { detail: { key } }))
     } catch (err) {
       console.error("POS database write error:", err)
@@ -405,6 +538,32 @@ class POSDatabase {
     return this.getItem<Category[]>(DB_KEYS.CATEGORIES, INITIAL_CATEGORIES)
   }
 
+  // --- Tables ---
+  public getTables(): POSTable[] {
+    return this.getItem<POSTable[]>(DB_KEYS.TABLES, INITIAL_TABLES)
+  }
+
+  public saveTables(tables: POSTable[]): void {
+    this.setItem(DB_KEYS.TABLES, tables)
+  }
+
+  public updateTable(tableId: string, updates: Partial<POSTable>): void {
+    const tables = this.getTables()
+    const updated = tables.map((t) => (t.id === tableId ? { ...t, ...updates } : t))
+    this.saveTables(updated)
+  }
+
+  public addTable(table: Omit<POSTable, "id">): POSTable {
+    const tables = this.getTables()
+    const newTable: POSTable = {
+      ...table,
+      id: `t-${Date.now()}`,
+    }
+    const updated = [...tables, newTable]
+    this.saveTables(updated)
+    return newTable
+  }
+
   // --- Orders ---
   public getOrders(): Order[] {
     return this.getItem<Order[]>(DB_KEYS.ORDERS, INITIAL_ORDERS)
@@ -420,6 +579,8 @@ class POSDatabase {
       ...order,
       id: `ord-${String(orders.length + 1).padStart(3, "0")}`,
       createdAt: new Date().toISOString(),
+      queueStatus: "Active",
+      paymentStatus: "Paid",
     }
     const updated = [newOrder, ...orders]
     this.saveOrders(updated)
@@ -428,7 +589,14 @@ class POSDatabase {
 
   public updateOrderStatus(orderId: string, status: Order["status"]): void {
     const orders = this.getOrders()
-    const updated = orders.map((ord) => (ord.id === orderId ? { ...ord, status } : ord))
+    const updated = orders.map((ord) => {
+      if (ord.id === orderId) {
+        const queueStatus: Order["queueStatus"] =
+          status === "Completed" || status === "Cancelled" ? "Closed" : "Active"
+        return { ...ord, status, queueStatus }
+      }
+      return ord
+    })
     this.saveOrders(updated)
   }
 
@@ -444,12 +612,12 @@ class POSDatabase {
   } {
     const defaultCart = {
       items: INITIAL_ORDERS[0].items,
-      customerName: "Eloise's Order",
+      customerName: "Eloise",
       orderNumber: "#005",
       tableNumber: "Table 05",
       orderType: "Dine In" as const,
       promoCode: "SWEET10",
-      discount: 1.0,
+      discount: 0.65,
     }
     return this.getItem(DB_KEYS.CART, defaultCart)
   }
@@ -463,7 +631,7 @@ class POSDatabase {
     const nextOrderNum = `#${String(orders.length + 1).padStart(3, "0")}`
     this.saveCart({
       items: [],
-      customerName: "Customer's Name",
+      customerName: "Customer",
       orderNumber: nextOrderNum,
       tableNumber: "Select Table",
       orderType: "Dine In",
@@ -494,6 +662,7 @@ class POSDatabase {
     localStorage.removeItem(DB_KEYS.PRODUCTS)
     localStorage.removeItem(DB_KEYS.CATEGORIES)
     localStorage.removeItem(DB_KEYS.ORDERS)
+    localStorage.removeItem(DB_KEYS.TABLES)
     localStorage.removeItem(DB_KEYS.CART)
     localStorage.removeItem(DB_KEYS.CASHIER)
     localStorage.removeItem(DB_KEYS.PROMO)

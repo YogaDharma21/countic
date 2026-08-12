@@ -56,7 +56,13 @@ export default function POSPage() {
           )}
 
           {store.activeTab === "activity" && (
-            <ActivityView orders={store.orders} onUpdateStatus={store.updateOrderStatus} />
+            <ActivityView
+              orders={store.orders}
+              tables={store.tables}
+              onUpdateOrderStatus={store.updateOrderStatus}
+              onUpdateTable={store.updateTable}
+              onAddTable={store.addTable}
+            />
           )}
 
           {store.activeTab === "inventory" && <InventoryView products={store.products} />}

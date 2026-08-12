@@ -1,12 +1,13 @@
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
-import { posDb, Product, Category, Order, OrderItem, CashierProfile, PROMOS } from "@/lib/db"
+import { posDb, Product, Category, Order, OrderItem, POSTable, CashierProfile, PROMOS } from "@/lib/db"
 
 export function usePosStore() {
   const [products, setProducts] = useState<Product[]>([])
   const [categories, setCategories] = useState<Category[]>([])
   const [orders, setOrders] = useState<Order[]>([])
+  const [tables, setTables] = useState<POSTable[]>([])
   const [cart, setCart] = useState(posDb.getCart())
   const [cashier, setCashier] = useState<CashierProfile>(posDb.getCashierProfile())
   const [selectedCategory, setSelectedCategory] = useState<string>("all")
@@ -24,6 +25,7 @@ export function usePosStore() {
     setProducts(posDb.getProducts())
     setCategories(posDb.getCategories())
     setOrders(posDb.getOrders())
+    setTables(posDb.getTables())
     setCart(posDb.getCart())
     setCashier(posDb.getCashierProfile())
   }, [])
@@ -178,6 +180,14 @@ export function usePosStore() {
     posDb.updateOrderStatus(orderId, status)
   }
 
+  const updateTable = (tableId: string, updates: Partial<POSTable>) => {
+    posDb.updateTable(tableId, updates)
+  }
+
+  const addTable = (table: Omit<POSTable, "id">) => {
+    posDb.addTable(table)
+  }
+
   const toggleStoreStatus = () => {
     posDb.updateCashierProfile({ isOpen: !cashier.isOpen })
   }
@@ -192,6 +202,7 @@ export function usePosStore() {
     filteredProducts,
     categories,
     orders,
+    tables,
     activeOrders: orders.filter((o) => o.status !== "Completed" && o.status !== "Cancelled"),
     cart,
     cashier,
@@ -231,6 +242,8 @@ export function usePosStore() {
     removePromoCode,
     placeOrder,
     updateOrderStatus,
+    updateTable,
+    addTable,
     toggleStoreStatus,
     resetAllData,
     openProductDetail: (product: Product) => {
