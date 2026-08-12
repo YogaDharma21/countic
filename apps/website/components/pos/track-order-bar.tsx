@@ -15,27 +15,27 @@ const STATUS_CONFIG: Record<
 > = {
   "On Kitchen Hand": {
     label: "On Kitchen Hand",
-    badgeClass: "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border-amber-200",
+    badgeClass: "bg-muted text-muted-foreground border border-border",
     icon: <ChefHat className="size-3" />,
   },
   "To be Served": {
     label: "To be Served",
-    badgeClass: "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 border-blue-200",
+    badgeClass: "bg-secondary text-secondary-foreground border border-border",
     icon: <UtensilsCrossed className="size-3" />,
   },
   "All Done": {
     label: "All Done",
-    badgeClass: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-200",
+    badgeClass: "bg-primary text-primary-foreground border border-transparent",
     icon: <CheckCircle2 className="size-3" />,
   },
   Completed: {
     label: "Completed",
-    badgeClass: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border-slate-200",
+    badgeClass: "bg-muted text-muted-foreground border border-border",
     icon: <CheckCircle2 className="size-3" />,
   },
   Cancelled: {
     label: "Cancelled",
-    badgeClass: "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 border-rose-200",
+    badgeClass: "bg-destructive/10 text-destructive border border-destructive/20",
     icon: <Clock className="size-3" />,
   },
 }
@@ -64,7 +64,7 @@ export function TrackOrderBar({ orders, onUpdateStatus }: TrackOrderBarProps) {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setIsExpanded(!isExpanded)}
-            className="flex items-center gap-2 rounded-md bg-blue-600 px-3 py-1 text-xs font-bold text-white hover:bg-blue-700 transition-colors"
+            className="flex items-center gap-2 rounded-md bg-primary px-3 py-1 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-colors"
           >
             <span>Track Order</span>
             {isExpanded ? (
@@ -93,14 +93,14 @@ export function TrackOrderBar({ orders, onUpdateStatus }: TrackOrderBarProps) {
                 <div
                   key={ord.id}
                   onClick={() => handleCycleStatus(ord)}
-                  className="flex min-w-[200px] flex-col justify-between gap-1.5 rounded-md border border-border bg-muted/30 p-2.5 transition-all hover:border-blue-400 hover:bg-card cursor-pointer shadow-2xs"
+                  className="flex min-w-[200px] flex-col justify-between gap-1.5 rounded-md border border-border bg-muted/30 p-2.5 transition-all hover:border-primary/40 hover:bg-card cursor-pointer shadow-2xs"
                   title="Click to advance kitchen order status"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-foreground truncate max-w-[120px]">
                       {ord.customerName}
                     </span>
-                    <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold ${statusInfo.badgeClass}`}>
+                    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${statusInfo.badgeClass}`}>
                       {statusInfo.icon}
                       {statusInfo.label}
                     </span>

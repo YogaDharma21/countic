@@ -35,16 +35,16 @@ export function PaymentModal({
           <h3 className="text-sm font-bold text-foreground">Select Payment Method</h3>
           <button
             onClick={onClose}
-            className="flex size-7 items-center justify-center rounded-full text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50"
+            className="flex size-7 items-center justify-center rounded-full text-destructive hover:bg-destructive/10"
           >
             <X className="size-4" />
           </button>
         </div>
 
         <div className="mt-4 flex flex-col gap-3">
-          <div className="rounded-md bg-blue-50/80 p-3 text-center dark:bg-blue-950/40">
+          <div className="rounded-md bg-muted p-3 text-center border border-border">
             <span className="text-xs font-semibold text-muted-foreground block">Total Amount Due</span>
-            <span className="text-2xl font-extrabold text-blue-600 dark:text-blue-400">
+            <span className="text-2xl font-extrabold text-foreground">
               ${totalAmount.toFixed(2)}
             </span>
           </div>
@@ -58,14 +58,14 @@ export function PaymentModal({
                   onClick={() => onSelectMethod(m.id)}
                   className={`flex items-center justify-between rounded-md border p-3 transition-colors cursor-pointer ${
                     isSelected
-                      ? "border-blue-600 bg-blue-50/50 dark:border-blue-500 dark:bg-blue-950/40"
+                      ? "border-primary bg-primary/10"
                       : "border-border bg-card hover:bg-muted/40"
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <div
                       className={`flex size-9 items-center justify-center rounded-md ${
-                        isSelected ? "bg-blue-600 text-white" : "bg-muted text-muted-foreground"
+                        isSelected ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
                       }`}
                     >
                       {m.icon}
@@ -76,15 +76,15 @@ export function PaymentModal({
                     </div>
                   </div>
 
-                  {isSelected && <CheckCircle2 className="size-4 text-blue-600 dark:text-blue-400" />}
+                  {isSelected && <CheckCircle2 className="size-4 text-primary" />}
                 </div>
               )
             })}
           </div>
 
           {selectedMethod === "QRIS" && (
-            <div className="flex flex-col items-center justify-center p-3 border border-dashed border-border rounded-md bg-slate-50 dark:bg-slate-900">
-              <QrCode className="size-20 text-slate-800 dark:text-slate-200" />
+            <div className="flex flex-col items-center justify-center p-3 border border-dashed border-border rounded-md bg-muted/20">
+              <QrCode className="size-20 text-foreground" />
               <span className="text-[11px] text-muted-foreground mt-1">Scan QR Code to finish payment</span>
             </div>
           )}
@@ -94,7 +94,7 @@ export function PaymentModal({
               onConfirmPayment()
               onClose()
             }}
-            className="mt-2 w-full rounded-md bg-blue-600 py-3 text-sm font-bold text-white hover:bg-blue-700 shadow-md"
+            className="mt-2 w-full rounded-md bg-primary py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90 shadow-md"
           >
             Confirm & Complete (${totalAmount.toFixed(2)})
           </Button>

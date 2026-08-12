@@ -11,7 +11,6 @@ import {
   CreditCard,
   QrCode,
   DollarSign,
-  CheckCircle2,
   X,
   FileText,
 } from "lucide-react"
@@ -82,11 +81,6 @@ export function OrderCartPanel({
     setIsEditingCustomer(false)
   }
 
-  const handleOpenNoteEditor = (item: OrderItem) => {
-    setEditingNoteItemId(item.id)
-    setNoteText(item.notes || "")
-  }
-
   const handleSaveNote = () => {
     if (editingNoteItemId) {
       onUpdateNotes(editingNoteItemId, noteText)
@@ -100,7 +94,7 @@ export function OrderCartPanel({
       <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex size-9 items-center justify-center rounded-md bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-400">
+            <div className="flex size-9 items-center justify-center rounded-md bg-muted text-muted-foreground">
               <Receipt className="size-5" />
             </div>
             <div>
@@ -141,7 +135,7 @@ export function OrderCartPanel({
           <select
             value={tableNumber}
             onChange={(e) => onUpdateCartDetails({ tableNumber: e.target.value })}
-            className="w-full rounded-md border border-border bg-muted/40 px-3 py-2 text-xs font-semibold text-foreground outline-none transition-colors focus:border-blue-600"
+            className="w-full rounded-md border border-border bg-muted/40 px-3 py-2 text-xs font-semibold text-foreground outline-none transition-colors focus:border-primary"
           >
             <option value="Select Table">Select Table</option>
             <option value="Table 01">Table 01</option>
@@ -160,7 +154,7 @@ export function OrderCartPanel({
                 orderType: e.target.value as "Dine In" | "Take Away" | "Delivery",
               })
             }
-            className="w-full rounded-md border border-border bg-muted/40 px-3 py-2 text-xs font-semibold text-foreground outline-none transition-colors focus:border-blue-600"
+            className="w-full rounded-md border border-border bg-muted/40 px-3 py-2 text-xs font-semibold text-foreground outline-none transition-colors focus:border-primary"
           >
             <option value="Dine In">Dine In</option>
             <option value="Take Away">Take Away</option>
@@ -187,7 +181,7 @@ export function OrderCartPanel({
                 <img
                   src={item.image}
                   alt={item.name}
-                  className="size-12 rounded-md object-cover bg-slate-100 dark:bg-slate-900 shrink-0"
+                  className="size-12 rounded-md object-cover bg-muted shrink-0"
                 />
 
                 {/* Name & Price */}
@@ -197,7 +191,7 @@ export function OrderCartPanel({
                     ${item.price.toFixed(2)}
                   </span>
                   {item.notes && (
-                    <span className="text-[11px] text-blue-600 dark:text-blue-400 italic line-clamp-1">
+                    <span className="text-[11px] text-muted-foreground italic line-clamp-1">
                       &quot;{item.notes}&quot;
                     </span>
                   )}
@@ -206,8 +200,11 @@ export function OrderCartPanel({
                 {/* Controls */}
                 <div className="flex items-center gap-1.5 shrink-0">
                   <button
-                    onClick={() => handleOpenNoteEditor(item)}
-                    className="flex size-6 items-center justify-center rounded-md border border-border bg-background text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/40"
+                    onClick={() => {
+                      setEditingNoteItemId(item.id)
+                      setNoteText(item.notes || "")
+                    }}
+                    className="flex size-6 items-center justify-center rounded-md border border-border bg-background text-foreground hover:bg-muted"
                     title="Edit Item Notes"
                   >
                     <FileText className="size-3" />
@@ -233,7 +230,7 @@ export function OrderCartPanel({
 
                   <button
                     onClick={() => onRemoveItem(item.id)}
-                    className="flex size-6 items-center justify-center rounded-md text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50 ml-0.5"
+                    className="flex size-6 items-center justify-center rounded-md text-destructive hover:bg-destructive/10 ml-0.5"
                     title="Remove item"
                   >
                     <Trash2 className="size-3" />
@@ -258,12 +255,12 @@ export function OrderCartPanel({
             <span className="font-semibold text-foreground">${tax.toFixed(2)}</span>
           </div>
           {discount > 0 && (
-            <div className="flex justify-between text-emerald-600 dark:text-emerald-400 font-medium">
+            <div className="flex justify-between text-muted-foreground font-medium">
               <span className="flex items-center gap-1">
                 Discount ({promoCode || "Promo"})
                 <button
                   onClick={onRemovePromo}
-                  className="text-rose-500 underline text-[10px] ml-1"
+                  className="text-destructive underline text-[10px] ml-1"
                 >
                   Remove
                 </button>
@@ -285,7 +282,7 @@ export function OrderCartPanel({
             onClick={onOpenPromoModal}
             className={`flex items-center justify-center gap-1.5 rounded-md border px-3 py-2 text-xs font-semibold transition-colors ${
               promoCode
-                ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
+                ? "border-primary bg-primary/10 text-primary"
                 : "border-border bg-muted/30 text-foreground hover:bg-muted"
             }`}
           >
@@ -295,7 +292,7 @@ export function OrderCartPanel({
 
           <button
             onClick={onOpenPaymentModal}
-            className="flex items-center justify-center gap-1.5 rounded-md border border-blue-600 bg-blue-50/50 px-3 py-2 text-xs font-bold text-blue-600 hover:bg-blue-100 dark:bg-blue-950/40 dark:text-blue-300"
+            className="flex items-center justify-center gap-1.5 rounded-md border border-border bg-secondary px-3 py-2 text-xs font-bold text-secondary-foreground hover:bg-muted"
           >
             {selectedPaymentMethod === "QRIS" && <QrCode className="size-3.5" />}
             {selectedPaymentMethod === "Card" && <CreditCard className="size-3.5" />}
@@ -308,7 +305,7 @@ export function OrderCartPanel({
         <Button
           onClick={onPlaceOrder}
           disabled={items.length === 0}
-          className="w-full rounded-md bg-blue-600 py-3.5 text-sm font-bold text-white shadow-md hover:bg-blue-700 disabled:opacity-50"
+          className="w-full rounded-md bg-primary py-3.5 text-sm font-bold text-primary-foreground shadow-md hover:bg-primary/90 disabled:opacity-50"
         >
           Place Order
         </Button>
@@ -326,7 +323,7 @@ export function OrderCartPanel({
                   type="text"
                   value={tempCustomerName}
                   onChange={(e) => setTempCustomerName(e.target.value)}
-                  className="w-full rounded-md border border-border bg-muted/40 p-2 text-foreground outline-none focus:border-blue-600"
+                  className="w-full rounded-md border border-border bg-muted/40 p-2 text-foreground outline-none focus:border-primary"
                 />
               </div>
               <div>
@@ -335,7 +332,7 @@ export function OrderCartPanel({
                   type="text"
                   value={tempOrderNumber}
                   onChange={(e) => setTempOrderNumber(e.target.value)}
-                  className="w-full rounded-md border border-border bg-muted/40 p-2 text-foreground outline-none focus:border-blue-600"
+                  className="w-full rounded-md border border-border bg-muted/40 p-2 text-foreground outline-none focus:border-primary"
                 />
               </div>
             </div>
@@ -343,7 +340,7 @@ export function OrderCartPanel({
               <Button variant="outline" size="sm" onClick={() => setIsEditingCustomer(false)}>
                 Cancel
               </Button>
-              <Button size="sm" onClick={handleSaveCustomerInfo} className="bg-blue-600 text-white hover:bg-blue-700">
+              <Button size="sm" onClick={handleSaveCustomerInfo} className="bg-primary text-primary-foreground hover:bg-primary/90">
                 Save
               </Button>
             </div>
@@ -360,14 +357,14 @@ export function OrderCartPanel({
               value={noteText}
               onChange={(e) => setNoteText(e.target.value)}
               placeholder="e.g. Extra sauce, no sugar..."
-              className="w-full rounded-md border border-border bg-muted/40 p-2.5 text-xs text-foreground outline-none focus:border-blue-600"
+              className="w-full rounded-md border border-border bg-muted/40 p-2.5 text-xs text-foreground outline-none focus:border-primary"
               rows={3}
             />
             <div className="mt-4 flex justify-end gap-2">
               <Button variant="outline" size="sm" onClick={() => setEditingNoteItemId(null)}>
                 Cancel
               </Button>
-              <Button size="sm" onClick={handleSaveNote} className="bg-blue-600 text-white hover:bg-blue-700">
+              <Button size="sm" onClick={handleSaveNote} className="bg-primary text-primary-foreground hover:bg-primary/90">
                 Save Note
               </Button>
             </div>

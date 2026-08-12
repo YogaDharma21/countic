@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Menu, Calendar, Clock, Power, ShoppingCart, CheckCircle2, XCircle } from "lucide-react"
+import { Menu, Calendar, Clock, Power, ShoppingCart } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 interface POSHeaderProps {
@@ -61,14 +61,14 @@ export function POSHeader({
         </Button>
 
         {/* Date Display */}
-        <div className="hidden sm:flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-xs font-medium text-foreground">
-          <Calendar className="size-3.5 text-blue-600 dark:text-blue-400" />
+        <div className="hidden sm:flex items-center gap-2 rounded-full border border-border bg-muted/60 px-3 py-1.5 text-xs font-medium text-muted-foreground">
+          <Calendar className="size-3.5 text-foreground" />
           <span>{dateStr}</span>
         </div>
 
         {/* Time Display */}
-        <div className="flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-xs font-medium text-foreground">
-          <Clock className="size-3.5 text-blue-600 dark:text-blue-400" />
+        <div className="hidden sm:flex items-center gap-2 rounded-full border border-border bg-muted/60 px-3 py-1.5 text-xs font-medium text-muted-foreground">
+          <Clock className="size-3.5 text-foreground" />
           <span>{timeStr}</span>
         </div>
       </div>
@@ -77,15 +77,11 @@ export function POSHeader({
         {/* Open / Close Order Status Toggle */}
         <button
           onClick={onToggleStoreStatus}
-          className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
-            isOpen
-              ? "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300"
-              : "border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300"
-          }`}
+          className="flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-accent transition-colors"
         >
           <span
             className={`size-2 rounded-full ${
-              isOpen ? "bg-emerald-500 animate-pulse" : "bg-rose-500"
+              isOpen ? "bg-emerald-500 animate-pulse" : "bg-destructive"
             }`}
           />
           <span>{isOpen ? "Open Order" : "Close Order"}</span>
@@ -97,7 +93,7 @@ export function POSHeader({
           size="icon-sm"
           onClick={onToggleStoreStatus}
           title={isOpen ? "Close Store / Turn Off" : "Open Store"}
-          className="rounded-full border-rose-200 text-rose-600 hover:bg-rose-50 hover:text-rose-700 dark:border-rose-900/50 dark:text-rose-400 dark:hover:bg-rose-950"
+          className="rounded-full border-border text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
         >
           <Power className="size-3.5" />
         </Button>
@@ -107,12 +103,12 @@ export function POSHeader({
           variant="default"
           size="sm"
           onClick={onOpenMobileCart}
-          className="flex lg:hidden items-center gap-1.5 rounded-md bg-blue-600 font-medium text-white hover:bg-blue-700 shadow-xs"
+          className="flex lg:hidden items-center gap-1.5 rounded-md bg-primary text-primary-foreground font-medium hover:bg-primary/90 shadow-xs"
         >
           <ShoppingCart className="size-4" />
           <span>Cart</span>
           {cartItemCount > 0 && (
-            <span className="flex size-5 items-center justify-center rounded-full bg-white text-[11px] font-bold text-blue-600">
+            <span className="flex size-5 items-center justify-center rounded-full bg-primary-foreground text-[11px] font-bold text-primary">
               {cartItemCount}
             </span>
           )}

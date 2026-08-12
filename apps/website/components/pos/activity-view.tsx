@@ -13,10 +13,9 @@ import {
   ChevronRight,
   Receipt,
   X,
-  User,
+  ChefHat,
   CheckCircle2,
-  AlertCircle,
-  FileSpreadsheet,
+  UtensilsCrossed,
 } from "lucide-react"
 import { Order, POSTable } from "@/lib/db"
 import { Button } from "@/components/ui/button"
@@ -135,7 +134,7 @@ export function ActivityView({
               value={sidebarSearch}
               onChange={(e) => setSidebarSearch(e.target.value)}
               placeholder="Search..."
-              className="w-full rounded-md border border-border bg-muted/30 py-2 pl-9 pr-3 text-xs text-foreground outline-none transition-colors focus:border-blue-600"
+              className="w-full rounded-md border border-border bg-muted/30 py-2 pl-9 pr-3 text-xs text-foreground outline-none transition-colors focus:border-primary"
             />
           </div>
 
@@ -145,7 +144,7 @@ export function ActivityView({
               onClick={() => setSubTab("queue")}
               className={`flex w-full items-center justify-between rounded-md px-3.5 py-3 text-xs font-bold transition-all ${
                 subTab === "queue"
-                  ? "bg-blue-600 text-white shadow-xs"
+                  ? "bg-primary text-primary-foreground shadow-xs"
                   : "bg-muted/30 text-foreground hover:bg-muted"
               }`}
             >
@@ -153,7 +152,7 @@ export function ActivityView({
               {activeQueueCount > 0 && (
                 <span
                   className={`flex size-5 items-center justify-center rounded-full text-[10px] font-extrabold ${
-                    subTab === "queue" ? "bg-white text-blue-600" : "bg-blue-600 text-white"
+                    subTab === "queue" ? "bg-primary-foreground text-primary" : "bg-primary text-primary-foreground"
                   }`}
                 >
                   {activeQueueCount}
@@ -165,7 +164,7 @@ export function ActivityView({
               onClick={() => setSubTab("tables")}
               className={`flex w-full items-center justify-between rounded-md px-3.5 py-3 text-xs font-bold transition-all ${
                 subTab === "tables"
-                  ? "bg-blue-600 text-white shadow-xs"
+                  ? "bg-primary text-primary-foreground shadow-xs"
                   : "bg-muted/30 text-foreground hover:bg-muted"
               }`}
             >
@@ -176,7 +175,7 @@ export function ActivityView({
               onClick={() => setSubTab("history")}
               className={`flex w-full items-center justify-between rounded-md px-3.5 py-3 text-xs font-bold transition-all ${
                 subTab === "history"
-                  ? "bg-blue-600 text-white shadow-xs"
+                  ? "bg-primary text-primary-foreground shadow-xs"
                   : "bg-muted/30 text-foreground hover:bg-muted"
               }`}
             >
@@ -188,7 +187,7 @@ export function ActivityView({
         {/* Bakehouse POS Footer */}
         <div className="mt-8 border-t border-border pt-4 flex flex-col gap-1.5 text-[11px] text-muted-foreground">
           <div className="font-bold text-foreground flex items-center gap-1.5">
-            <span className="text-blue-600 dark:text-blue-400">Bakehouse</span>
+            <span className="text-foreground">Bakehouse</span>
             <span>•</span>
             <span>POS System</span>
           </div>
@@ -220,7 +219,7 @@ export function ActivityView({
                       onClick={() => setQueueFilter(tab)}
                       className={`rounded-full px-5 py-1.5 text-xs font-bold transition-all ${
                         queueFilter === tab
-                          ? "border border-blue-600 bg-white text-blue-600 shadow-xs dark:bg-slate-900 dark:text-blue-400"
+                          ? "border border-primary bg-card text-foreground shadow-xs"
                           : "bg-muted/40 text-muted-foreground hover:bg-muted"
                       }`}
                     >
@@ -230,7 +229,7 @@ export function ActivityView({
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-600 dark:bg-blue-950 dark:text-blue-400">
+                  <span className="rounded-full bg-muted px-3 py-1 text-xs font-bold text-foreground border border-border">
                     {activeQueueCount} Active Queue
                   </span>
                   <button className="flex size-7 items-center justify-center rounded-md border border-border bg-card text-muted-foreground hover:bg-muted">
@@ -264,10 +263,10 @@ export function ActivityView({
                         ${ord.total.toFixed(2)}
                       </span>
                       <span
-                        className={`rounded-full px-3 py-1 text-xs font-bold ${
+                        className={`rounded-full px-3 py-1 text-xs font-bold border ${
                           ord.queueStatus === "Closed" || ord.status === "Completed"
-                            ? "bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-300"
-                            : "bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-300"
+                            ? "bg-destructive/10 text-destructive border-destructive/20"
+                            : "bg-primary/10 text-primary border-primary/20"
                         }`}
                       >
                         {ord.queueStatus === "Closed" || ord.status === "Completed" ? "Closed" : "Active"}
@@ -287,7 +286,7 @@ export function ActivityView({
                   <button className="flex size-7 items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:bg-muted">
                     <ChevronLeft className="size-4" />
                   </button>
-                  <button className="flex size-7 items-center justify-center rounded-full bg-blue-600 text-white hover:bg-blue-700 shadow-xs">
+                  <button className="flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-xs">
                     <ChevronRight className="size-4" />
                   </button>
                 </div>
@@ -302,7 +301,7 @@ export function ActivityView({
                     <div>
                       <div className="flex items-center justify-between border-b border-border pb-2">
                         <span className="text-xs font-bold text-foreground">{ord.customerName}</span>
-                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                        <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-bold text-foreground border border-border">
                           {ord.status}
                         </span>
                       </div>
@@ -321,7 +320,7 @@ export function ActivityView({
                         {ord.items.length > 3 && (
                           <button
                             onClick={() => setSelectedOrderForDetail(ord)}
-                            className="text-blue-600 dark:text-blue-400 font-bold hover:underline text-[10px] text-left mt-1"
+                            className="text-foreground font-bold hover:underline text-[10px] text-left mt-1"
                           >
                             See More
                           </button>
@@ -351,7 +350,7 @@ export function ActivityView({
                 <h2 className="text-base font-bold text-foreground">Add Table</h2>
                 <button
                   onClick={() => setIsAddTableOpen(true)}
-                  className="flex size-7 items-center justify-center rounded-full bg-blue-600 text-white hover:bg-blue-700 shadow-xs"
+                  className="flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-xs"
                   title="Add new table"
                 >
                   <Plus className="size-4" />
@@ -366,7 +365,7 @@ export function ActivityView({
                     onClick={() => setSelectedFloor(fl)}
                     className={`rounded-full px-4 py-1.5 text-xs font-bold transition-all ${
                       selectedFloor === fl
-                        ? "border border-blue-600 bg-white text-blue-600 shadow-xs dark:bg-slate-900 dark:text-blue-400"
+                        ? "border border-primary bg-card text-foreground shadow-xs"
                         : "bg-muted/40 text-muted-foreground hover:bg-muted"
                     }`}
                   >
@@ -423,15 +422,15 @@ export function ActivityView({
               <span className="font-bold text-foreground">Table Status:</span>
               <div className="flex items-center gap-4">
                 <span className="flex items-center gap-1.5">
-                  <span className="size-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
+                  <span className="size-2.5 rounded-full bg-muted-foreground" />
                   Available
                 </span>
-                <span className="flex items-center gap-1.5 font-semibold text-blue-600 dark:text-blue-400">
-                  <span className="size-2.5 rounded-full bg-blue-600" />
+                <span className="flex items-center gap-1.5 font-semibold text-foreground">
+                  <span className="size-2.5 rounded-full bg-primary" />
                   Served
                 </span>
-                <span className="flex items-center gap-1.5 font-semibold text-rose-600 dark:text-rose-400">
-                  <span className="size-2.5 rounded-full bg-rose-500" />
+                <span className="flex items-center gap-1.5 font-semibold text-destructive">
+                  <span className="size-2.5 rounded-full bg-destructive" />
                   Reserved
                 </span>
               </div>
@@ -452,7 +451,7 @@ export function ActivityView({
                     value={historySearch}
                     onChange={(e) => setHistorySearch(e.target.value)}
                     placeholder="Search history..."
-                    className="rounded-md border border-border bg-muted/30 py-2 pl-9 pr-3 text-xs text-foreground outline-none focus:border-blue-600"
+                    className="rounded-md border border-border bg-muted/30 py-2 pl-9 pr-3 text-xs text-foreground outline-none focus:border-primary"
                   />
                 </div>
               </div>
@@ -460,7 +459,7 @@ export function ActivityView({
               {/* Filters */}
               <div className="flex flex-wrap items-center gap-2">
                 <div className="flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1.5 text-xs text-foreground">
-                  <Calendar className="size-3.5 text-blue-600" />
+                  <Calendar className="size-3.5 text-foreground" />
                   <input
                     type="date"
                     value={startDate}
@@ -477,7 +476,7 @@ export function ActivityView({
                 </div>
 
                 <div className="flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1.5 text-xs text-foreground">
-                  <Clock className="size-3.5 text-blue-600" />
+                  <Clock className="size-3.5 text-foreground" />
                   <select
                     value={timeFilter}
                     onChange={(e) => setTimeFilter(e.target.value)}
@@ -491,7 +490,7 @@ export function ActivityView({
 
                 <Button
                   onClick={handleExportCSV}
-                  className="flex items-center gap-1.5 rounded-md bg-blue-600 text-xs font-bold text-white hover:bg-blue-700 shadow-xs"
+                  className="flex items-center gap-1.5 rounded-md bg-primary text-xs font-bold text-primary-foreground hover:bg-primary/90 shadow-xs"
                 >
                   <span>Download</span>
                   <Download className="size-3.5" />
@@ -526,7 +525,7 @@ export function ActivityView({
                       <td className="p-3">
                         <span
                           className={`font-semibold ${
-                            ord.status === "Cancelled" ? "text-rose-500" : "text-emerald-600 dark:text-emerald-400"
+                            ord.status === "Cancelled" ? "text-destructive" : "text-foreground"
                           }`}
                         >
                           {ord.status === "Cancelled" ? "Canceled" : "Done"}
@@ -535,10 +534,10 @@ export function ActivityView({
                       <td className="p-3 font-extrabold">USD {ord.total.toFixed(2)}</td>
                       <td className="p-3">
                         <span
-                          className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                          className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold border ${
                             ord.paymentStatus === "Unpaid" || ord.status === "Cancelled"
-                              ? "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300"
-                              : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
+                              ? "bg-destructive/10 text-destructive border-destructive/20"
+                              : "bg-muted text-foreground border-border"
                           }`}
                         >
                           {ord.paymentStatus || "Paid"}
@@ -547,7 +546,7 @@ export function ActivityView({
                       <td className="p-3 text-right">
                         <button
                           onClick={() => setSelectedOrderForDetail(ord)}
-                          className="font-bold text-blue-600 hover:underline dark:text-blue-400"
+                          className="font-bold text-foreground underline hover:text-primary"
                         >
                           Detail
                         </button>
@@ -576,7 +575,7 @@ export function ActivityView({
                     setEditingTable({ ...editingTable, customerName: e.target.value })
                   }
                   placeholder="e.g. Sharon"
-                  className="w-full rounded-md border border-border bg-muted/40 p-2 text-foreground outline-none focus:border-blue-600"
+                  className="w-full rounded-md border border-border bg-muted/40 p-2 text-foreground outline-none focus:border-primary"
                 />
               </div>
 
@@ -593,7 +592,7 @@ export function ActivityView({
                       guestCount: parseInt(e.target.value) || 0,
                     })
                   }
-                  className="w-full rounded-md border border-border bg-muted/40 p-2 text-foreground outline-none focus:border-blue-600"
+                  className="w-full rounded-md border border-border bg-muted/40 p-2 text-foreground outline-none focus:border-primary"
                 />
               </div>
 
@@ -607,7 +606,7 @@ export function ActivityView({
                       status: e.target.value as POSTable["status"],
                     })
                   }
-                  className="w-full rounded-md border border-border bg-muted/40 p-2 text-foreground outline-none focus:border-blue-600"
+                  className="w-full rounded-md border border-border bg-muted/40 p-2 text-foreground outline-none focus:border-primary"
                 >
                   <option value="Available">Available</option>
                   <option value="Served">Served</option>
@@ -621,7 +620,7 @@ export function ActivityView({
                   type="text"
                   value={editingTable.time || "09:00 AM"}
                   onChange={(e) => setEditingTable({ ...editingTable, time: e.target.value })}
-                  className="w-full rounded-md border border-border bg-muted/40 p-2 text-foreground outline-none focus:border-blue-600"
+                  className="w-full rounded-md border border-border bg-muted/40 p-2 text-foreground outline-none focus:border-primary"
                 />
               </div>
             </div>
@@ -636,7 +635,7 @@ export function ActivityView({
                   onUpdateTable(editingTable.id, editingTable)
                   setEditingTable(null)
                 }}
-                className="bg-blue-600 text-white hover:bg-blue-700"
+                className="bg-primary text-primary-foreground hover:bg-primary/90"
               >
                 Save Table
               </Button>
@@ -658,7 +657,7 @@ export function ActivityView({
                   value={newTableName}
                   onChange={(e) => setNewTableName(e.target.value)}
                   placeholder="e.g. T-17"
-                  className="w-full rounded-md border border-border bg-muted/40 p-2 outline-none focus:border-blue-600"
+                  className="w-full rounded-md border border-border bg-muted/40 p-2 outline-none focus:border-primary"
                 />
               </div>
 
@@ -667,7 +666,7 @@ export function ActivityView({
                 <select
                   value={newTableCapacity}
                   onChange={(e) => setNewTableCapacity(parseInt(e.target.value) as 2 | 4 | 12)}
-                  className="w-full rounded-md border border-border bg-muted/40 p-2 outline-none focus:border-blue-600"
+                  className="w-full rounded-md border border-border bg-muted/40 p-2 outline-none focus:border-primary"
                 >
                   <option value={2}>2 Persons Table</option>
                   <option value={4}>4 Persons Table</option>
@@ -696,7 +695,7 @@ export function ActivityView({
                     setNewTableName("")
                   }
                 }}
-                className="bg-blue-600 text-white hover:bg-blue-700"
+                className="bg-primary text-primary-foreground hover:bg-primary/90"
               >
                 Add Table
               </Button>
@@ -711,7 +710,7 @@ export function ActivityView({
           <div className="w-full max-w-md rounded-md border border-border bg-card p-5 shadow-xl animate-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div>
-                <span className="text-xs font-mono font-bold text-blue-600">
+                <span className="text-xs font-mono font-bold text-foreground">
                   {selectedOrderForDetail.orderNumber}
                 </span>
                 <h3 className="text-sm font-bold text-foreground">
@@ -720,7 +719,7 @@ export function ActivityView({
               </div>
               <button
                 onClick={() => setSelectedOrderForDetail(null)}
-                className="flex size-7 items-center justify-center rounded-full text-rose-500 hover:bg-rose-50"
+                className="flex size-7 items-center justify-center rounded-full text-destructive hover:bg-destructive/10"
               >
                 <X className="size-4" />
               </button>
@@ -760,7 +759,7 @@ export function ActivityView({
                   <span>${selectedOrderForDetail.subtotal.toFixed(2)}</span>
                 </div>
                 {selectedOrderForDetail.discount > 0 && (
-                  <div className="flex justify-between text-emerald-600">
+                  <div className="flex justify-between text-muted-foreground">
                     <span>Discount:</span>
                     <span>-${selectedOrderForDetail.discount.toFixed(2)}</span>
                   </div>
@@ -774,7 +773,7 @@ export function ActivityView({
 
             <Button
               onClick={() => setSelectedOrderForDetail(null)}
-              className="w-full bg-blue-600 text-white hover:bg-blue-700"
+              className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
             >
               Close Receipt
             </Button>
@@ -785,7 +784,7 @@ export function ActivityView({
   )
 }
 
-// Table Card helper component matching Image 2 mockup
+// Table Card helper component
 function TableCard({ table, onClick }: { table: POSTable; onClick: () => void }) {
   const isServed = table.status === "Served"
   const isReserved = table.status === "Reserved"
@@ -795,20 +794,20 @@ function TableCard({ table, onClick }: { table: POSTable; onClick: () => void })
       onClick={onClick}
       className={`flex flex-col items-center justify-between gap-1.5 rounded-md border p-3 text-center transition-all cursor-pointer shadow-2xs ${
         isServed
-          ? "border-blue-200 bg-blue-50/40 dark:border-blue-900/50 dark:bg-blue-950/20"
+          ? "border-primary bg-primary/10"
           : isReserved
-          ? "border-rose-200 bg-rose-50/40 dark:border-rose-900/50 dark:bg-rose-950/20"
-          : "border-border bg-muted/20 hover:border-blue-400"
+          ? "border-destructive/40 bg-destructive/10"
+          : "border-border bg-muted/20 hover:border-primary/50"
       }`}
     >
       {/* Table Badge Pill */}
       <span
         className={`rounded-full px-3 py-1 text-xs font-bold ${
           isServed
-            ? "bg-blue-600 text-white"
+            ? "bg-primary text-primary-foreground"
             : isReserved
-            ? "bg-rose-500 text-white"
-            : "bg-muted text-muted-foreground"
+            ? "bg-destructive text-destructive-foreground"
+            : "bg-muted text-muted-foreground border border-border"
         }`}
       >
         {table.name}
@@ -817,17 +816,13 @@ function TableCard({ table, onClick }: { table: POSTable; onClick: () => void })
       {/* Guest / Customer Info */}
       <div className="flex flex-col my-1">
         {isServed ? (
-          <>
-            <span className="text-xs font-bold text-blue-600 dark:text-blue-400 truncate max-w-[100px]">
-              {table.customerName}: {table.guestCount} Guests
-            </span>
-          </>
+          <span className="text-xs font-bold text-foreground truncate max-w-[100px]">
+            {table.customerName}: {table.guestCount} Guests
+          </span>
         ) : isReserved ? (
-          <>
-            <span className="text-xs font-bold text-rose-600 dark:text-rose-400 truncate max-w-[100px]">
-              {table.customerName}: {table.guestCount} Guests
-            </span>
-          </>
+          <span className="text-xs font-bold text-destructive truncate max-w-[100px]">
+            {table.customerName}: {table.guestCount} Guests
+          </span>
         ) : (
           <span className="text-xs font-medium text-muted-foreground">0 Guest</span>
         )}

@@ -34,14 +34,14 @@ export function CategorySelector({
               onClick={() => onSelectCategory(cat.id)}
               className={`flex min-w-[120px] flex-col items-start gap-1.5 rounded-md border p-3 text-left transition-all ${
                 isSelected
-                  ? "border-blue-600 bg-blue-50/80 text-blue-700 shadow-xs dark:border-blue-500 dark:bg-blue-950/40 dark:text-blue-300"
-                  : "border-border bg-card text-foreground hover:border-slate-300 hover:bg-muted/50 dark:hover:border-slate-700"
+                  ? "border-primary bg-primary/10 text-primary shadow-xs"
+                  : "border-border bg-card text-foreground hover:bg-muted"
               }`}
             >
               <div
                 className={`flex size-8 items-center justify-center rounded-md ${
                   isSelected
-                    ? "bg-blue-600 text-white"
+                    ? "bg-primary text-primary-foreground"
                     : "bg-muted text-muted-foreground"
                 }`}
               >

@@ -39,12 +39,12 @@ export function PromoModal({
       <div className="w-full max-w-sm rounded-md border border-border bg-card p-5 shadow-xl animate-in zoom-in-95 duration-150">
         <div className="flex items-center justify-between border-b border-border pb-3">
           <div className="flex items-center gap-2">
-            <Ticket className="size-4 text-blue-600 dark:text-blue-400" />
+            <Ticket className="size-4 text-foreground" />
             <h3 className="text-sm font-bold text-foreground">Apply Promo Voucher</h3>
           </div>
           <button
             onClick={onClose}
-            className="flex size-7 items-center justify-center rounded-full text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50"
+            className="flex size-7 items-center justify-center rounded-full text-destructive hover:bg-destructive/10"
           >
             <X className="size-4" />
           </button>
@@ -57,13 +57,13 @@ export function PromoModal({
               value={inputCode}
               onChange={(e) => setInputCode(e.target.value.toUpperCase())}
               placeholder="Enter Promo Code (e.g. SWEET10)"
-              className="flex-1 rounded-md border border-border bg-muted/30 px-3 py-2 text-xs font-mono uppercase text-foreground outline-none focus:border-blue-600"
+              className="flex-1 rounded-md border border-border bg-muted/30 px-3 py-2 text-xs font-mono uppercase text-foreground outline-none focus:border-primary"
             />
             <Button
               size="sm"
               onClick={() => handleApply(inputCode)}
               disabled={!inputCode.trim()}
-              className="bg-blue-600 text-white hover:bg-blue-700"
+              className="bg-primary text-primary-foreground hover:bg-primary/90"
             >
               Apply
             </Button>
@@ -73,8 +73,8 @@ export function PromoModal({
             <div
               className={`rounded-md p-2.5 text-xs font-semibold ${
                 feedback.success
-                  ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
-                  : "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300"
+                  ? "bg-secondary text-secondary-foreground border border-border"
+                  : "bg-destructive/10 text-destructive border border-destructive/20"
               }`}
             >
               {feedback.message}
@@ -91,15 +91,15 @@ export function PromoModal({
                   onClick={() => handleApply(p.code)}
                   className={`flex items-center justify-between rounded-md border p-2.5 text-xs transition-colors cursor-pointer ${
                     isCurrent
-                      ? "border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-300"
-                      : "border-border bg-muted/20 hover:border-blue-400"
+                      ? "border-primary bg-primary/10 text-foreground"
+                      : "border-border bg-muted/20 hover:border-primary/50"
                   }`}
                 >
                   <div>
                     <div className="font-mono font-bold">{p.code}</div>
                     <div className="text-[11px] text-muted-foreground">{p.description}</div>
                   </div>
-                  {isCurrent && <Check className="size-4 text-emerald-600" />}
+                  {isCurrent && <Check className="size-4 text-primary" />}
                 </div>
               )
             })}

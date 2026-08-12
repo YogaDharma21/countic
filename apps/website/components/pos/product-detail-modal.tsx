@@ -45,7 +45,7 @@ export function ProductDetailModal({
           <h3 className="text-base font-semibold text-foreground">Detail Menu</h3>
           <button
             onClick={onClose}
-            className="flex size-7 items-center justify-center rounded-full text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50"
+            className="flex size-7 items-center justify-center rounded-full text-destructive hover:bg-destructive/10"
           >
             <X className="size-4" />
           </button>
@@ -54,7 +54,7 @@ export function ProductDetailModal({
         {/* Content */}
         <div className="p-5 flex flex-col gap-4 max-h-[80vh] overflow-y-auto">
           {/* Image */}
-          <div className="relative aspect-4/3 w-full overflow-hidden rounded-md bg-slate-100 dark:bg-slate-900">
+          <div className="relative aspect-4/3 w-full overflow-hidden rounded-md bg-muted">
             <img
               src={product.image}
               alt={product.name}
@@ -72,7 +72,7 @@ export function ProductDetailModal({
 
             <h2 className="text-lg font-bold text-foreground">{product.name}</h2>
             <p className="text-xs text-muted-foreground leading-relaxed">{product.description}</p>
-            <div className="text-xl font-extrabold text-blue-600 dark:text-blue-400">
+            <div className="text-xl font-extrabold text-foreground">
               ${product.price.toFixed(2)}
             </div>
           </div>
@@ -85,7 +85,7 @@ export function ProductDetailModal({
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Add notes to your order..."
               rows={2}
-              className="w-full rounded-md border border-border bg-muted/30 p-2.5 text-xs text-foreground outline-none transition-colors focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
+              className="w-full rounded-md border border-border bg-muted/30 p-2.5 text-xs text-foreground outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary"
             />
           </div>
 
@@ -110,7 +110,7 @@ export function ProductDetailModal({
           {/* Add to Cart Button */}
           <Button
             onClick={handleAdd}
-            className="w-full rounded-md bg-blue-600 py-3 text-sm font-semibold text-white hover:bg-blue-700 shadow-md"
+            className="w-full rounded-md bg-primary py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 shadow-md"
           >
             Add to Cart (${totalPrice})
           </Button>

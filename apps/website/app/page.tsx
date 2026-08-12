@@ -21,7 +21,7 @@ export default function POSPage() {
   const cartItemCount = store.cart.items.reduce((sum, item) => sum + item.quantity, 0)
 
   return (
-    <div className="min-h-screen bg-slate-100 dark:bg-slate-950 text-foreground flex flex-col font-sans">
+    <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
       {/* Top POS Header */}
       <POSHeader
         isOpen={store.cashier.isOpen}

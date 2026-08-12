@@ -92,7 +92,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     price: 5.5,
     image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&auto=format&fit=crop&q=80",
     description: "Savory beef tenderloin slice with crispy croissant pastry, fresh lettuce, and house sauce.",
-    badgeColor: "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
+    badgeColor: "bg-muted text-muted-foreground border border-border",
   },
   {
     id: "prod-2",
@@ -102,7 +102,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     price: 4.0,
     image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&auto=format&fit=crop&q=80",
     description: "Premium butter croissant with a crispy pastry crust and soft inside will melt away in your mouth!",
-    badgeColor: "bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300",
+    badgeColor: "bg-muted text-muted-foreground border border-border",
   },
   {
     id: "prod-3",
@@ -112,7 +112,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     price: 2.45,
     image: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=400&auto=format&fit=crop&q=80",
     description: "Fluffy glazed donut topped with crunchy cereal cluster flakes and whipped milk cream.",
-    badgeColor: "bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300",
+    badgeColor: "bg-muted text-muted-foreground border border-border",
   },
   {
     id: "prod-4",
@@ -122,7 +122,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     price: 3.75,
     image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=400&auto=format&fit=crop&q=80",
     description: "Rich baked New York style cheesecake made with real Hokkaido cream cheese and vanilla bean.",
-    badgeColor: "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300",
+    badgeColor: "bg-muted text-muted-foreground border border-border",
   },
   {
     id: "prod-5",
@@ -132,7 +132,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     price: 4.5,
     image: "https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?w=400&auto=format&fit=crop&q=80",
     description: "Artisanal sourdough bread stuffed with sharp cheddar and melted mozzarella cheese pockets.",
-    badgeColor: "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300",
+    badgeColor: "bg-muted text-muted-foreground border border-border",
   },
   {
     id: "prod-6",
@@ -142,7 +142,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     price: 3.25,
     image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&auto=format&fit=crop&q=80",
     description: "Traditional Portuguese egg tart with caramelized custard top and flaky puff pastry shell.",
-    badgeColor: "bg-pink-100 text-pink-800 dark:bg-pink-950 dark:text-pink-300",
+    badgeColor: "bg-muted text-muted-foreground border border-border",
   },
   {
     id: "prod-7",
@@ -152,7 +152,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     price: 4.5,
     image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&auto=format&fit=crop&q=80",
     description: "Healthy multi-grain loaf packed with flaxseeds, chia, sunflower seeds, and rolled oats.",
-    badgeColor: "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300",
+    badgeColor: "bg-muted text-muted-foreground border border-border",
   },
   {
     id: "prod-8",
@@ -162,7 +162,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     price: 4.0,
     image: "https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=400&auto=format&fit=crop&q=80",
     description: "Swirled Danish pastry filled with rich dark Belgian chocolate chunks and cinnamon glaze.",
-    badgeColor: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300",
+    badgeColor: "bg-muted text-muted-foreground border border-border",
   },
   {
     id: "prod-9",
@@ -172,7 +172,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     price: 5.0,
     image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&auto=format&fit=crop&q=80",
     description: "Decadent dark chocolate sponge layered with sweet maraschino cherries and chantilly cream.",
-    badgeColor: "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300",
+    badgeColor: "bg-muted text-muted-foreground border border-border",
   },
   {
     id: "prod-10",
@@ -182,7 +182,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     price: 4.5,
     image: "https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=400&auto=format&fit=crop&q=80",
     description: "Soft savory milk bread topped with savory chicken floss and sweet condensed milk mayo glaze.",
-    badgeColor: "bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300",
+    badgeColor: "bg-muted text-muted-foreground border border-border",
   },
   {
     id: "prod-11",
@@ -192,7 +192,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     price: 4.5,
     image: "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=400&auto=format&fit=crop&q=80",
     description: "Korean sweet potato pan bread filled with real smooth purple yam paste and honey butter.",
-    badgeColor: "bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300",
+    badgeColor: "bg-muted text-muted-foreground border border-border",
   },
   {
     id: "prod-12",
@@ -202,7 +202,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     price: 3.85,
     image: "https://images.unsplash.com/photo-1587314168485-3236d6710814?w=400&auto=format&fit=crop&q=80",
     description: "Fluffy roll cake loaded with organic strawberries and light whip cream filling.",
-    badgeColor: "bg-pink-100 text-pink-800 dark:bg-pink-950 dark:text-pink-300",
+    badgeColor: "bg-muted text-muted-foreground border border-border",
   },
 ]
 

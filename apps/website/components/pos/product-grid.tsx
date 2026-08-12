@@ -28,7 +28,7 @@ export function ProductGrid({
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search something sweet on your mind..."
-          className="w-full rounded-md border border-border bg-card py-2.5 pl-10 pr-4 text-sm text-foreground shadow-xs outline-none transition-colors placeholder:text-muted-foreground focus:border-blue-600 focus:ring-1 focus:ring-blue-600 dark:bg-card"
+          className="w-full rounded-md border border-border bg-card py-2.5 pl-10 pr-4 text-sm text-foreground shadow-xs outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary"
         />
         {searchQuery && (
           <button
@@ -57,17 +57,16 @@ export function ProductGrid({
             <div
               key={prod.id}
               onClick={() => onSelectProduct(prod)}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-md border border-border bg-card p-3 shadow-xs transition-all hover:border-blue-400 hover:shadow-md cursor-pointer"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-md border border-border bg-card p-3 shadow-xs transition-all hover:border-primary/50 cursor-pointer"
             >
               {/* Product Thumbnail */}
-              <div className="relative mb-3 aspect-4/3 w-full overflow-hidden rounded-md bg-slate-50 dark:bg-slate-900">
+              <div className="relative mb-3 aspect-4/3 w-full overflow-hidden rounded-md bg-muted">
                 <img
                   src={prod.image}
                   alt={prod.name}
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   loading="lazy"
                   onError={(e) => {
-                    // Fallback graphic if image fails to load
                     ;(e.target as HTMLElement).style.display = "none"
                   }}
                 />
@@ -75,7 +74,7 @@ export function ProductGrid({
 
               {/* Product Info */}
               <div className="flex flex-col gap-1.5">
-                <h4 className="text-sm font-semibold text-foreground line-clamp-1 group-hover:text-blue-600">
+                <h4 className="text-sm font-semibold text-foreground line-clamp-1 group-hover:text-primary">
                   {prod.name}
                 </h4>
 
@@ -91,13 +90,13 @@ export function ProductGrid({
                 </div>
               </div>
 
-              {/* Quick Add Hover Button */}
+              {/* Quick Add Button */}
               <button
                 onClick={(e) => {
                   e.stopPropagation()
                   onQuickAdd(prod)
                 }}
-                className="mt-3 flex w-full items-center justify-center gap-1 rounded-md border border-slate-200 bg-slate-50 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-blue-600 hover:text-white hover:border-blue-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+                className="mt-3 flex w-full items-center justify-center gap-1 rounded-md border border-border bg-secondary py-1.5 text-xs font-medium text-secondary-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
               >
                 <Plus className="size-3.5" />
                 <span>Add to Cart</span>

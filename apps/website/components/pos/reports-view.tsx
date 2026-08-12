@@ -6,16 +6,11 @@ import {
   Calendar,
   Clock,
   Search,
-  Filter,
-  TrendingUp,
-  TrendingDown,
   ArrowUpRight,
   ArrowDownRight,
   ShoppingBag,
   Users,
   DollarSign,
-  PieChart,
-  FileSpreadsheet,
   X,
 } from "lucide-react"
 import { Order } from "@/lib/db"
@@ -43,7 +38,7 @@ export function ReportsView({ orders }: ReportsViewProps) {
       id: "fav-1",
       name: "Buttermelt Croissant",
       categoryName: "Pastry",
-      categoryBadge: "bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300",
+      categoryBadge: "bg-muted text-muted-foreground border border-border",
       image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=200&auto=format&fit=crop&q=80",
       totalOrders: "183 Times",
     },
@@ -51,7 +46,7 @@ export function ReportsView({ orders }: ReportsViewProps) {
       id: "fav-2",
       name: "Beef Crowich",
       categoryName: "Sandwich",
-      categoryBadge: "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
+      categoryBadge: "bg-muted text-muted-foreground border border-border",
       image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=200&auto=format&fit=crop&q=80",
       totalOrders: "160 Times",
     },
@@ -59,7 +54,7 @@ export function ReportsView({ orders }: ReportsViewProps) {
       id: "fav-3",
       name: "Sliced Blackforest",
       categoryName: "Cake",
-      categoryBadge: "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300",
+      categoryBadge: "bg-muted text-muted-foreground border border-border",
       image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=200&auto=format&fit=crop&q=80",
       totalOrders: "125 Times",
     },
@@ -67,7 +62,7 @@ export function ReportsView({ orders }: ReportsViewProps) {
       id: "fav-4",
       name: "Solo Floss Bread",
       categoryName: "Bread",
-      categoryBadge: "bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300",
+      categoryBadge: "bg-muted text-muted-foreground border border-border",
       image: "https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=200&auto=format&fit=crop&q=80",
       totalOrders: "119 Times",
     },
@@ -119,7 +114,7 @@ export function ReportsView({ orders }: ReportsViewProps) {
           {/* Download Button */}
           <Button
             onClick={handleExportReport}
-            className="flex items-center gap-1.5 rounded-md bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700 shadow-xs"
+            className="flex items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 shadow-xs"
           >
             <span>Download</span>
             <Download className="size-3.5" />
@@ -138,7 +133,7 @@ export function ReportsView({ orders }: ReportsViewProps) {
               <option value="Daily">Daily</option>
               <option value="Yearly">Yearly</option>
             </select>
-            <Calendar className="size-3.5 text-blue-600" />
+            <Calendar className="size-3.5 text-foreground" />
           </div>
 
           {/* Show Graph Toggle */}
@@ -147,11 +142,11 @@ export function ReportsView({ orders }: ReportsViewProps) {
             <button
               onClick={() => setShowGraph(!showGraph)}
               className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                showGraph ? "bg-blue-600" : "bg-slate-300 dark:bg-slate-700"
+                showGraph ? "bg-primary" : "bg-muted"
               }`}
             >
               <span
-                className={`pointer-events-none inline-block size-4 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
+                className={`pointer-events-none inline-block size-4 transform rounded-full bg-background shadow-md ring-0 transition duration-200 ease-in-out ${
                   showGraph ? "translate-x-4" : "translate-x-0"
                 }`}
               />
@@ -160,13 +155,13 @@ export function ReportsView({ orders }: ReportsViewProps) {
         </div>
       </div>
 
-      {/* Top 4 KPI Metrics Cards (Matching Image 3 Mockup) */}
+      {/* Top 4 KPI Metrics Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {/* Card 1: Total Sales Amount */}
         <div className="flex flex-col justify-between gap-3 rounded-md border border-border bg-card p-4 shadow-2xs">
           <div className="flex items-center justify-between text-muted-foreground text-xs">
             <span className="flex items-center gap-1.5 font-semibold text-foreground">
-              <span className="flex size-6 items-center justify-center rounded-full bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-400">
+              <span className="flex size-6 items-center justify-center rounded-full bg-muted text-muted-foreground">
                 <DollarSign className="size-3" />
               </span>
               Total Sales Amount
@@ -179,10 +174,10 @@ export function ReportsView({ orders }: ReportsViewProps) {
           </div>
 
           <div className="flex items-center justify-between text-xs border-t border-border pt-2">
-            <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+            <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-bold text-foreground border border-border">
               + USD 1,543.30
             </span>
-            <span className="flex items-center text-xs font-bold text-emerald-600 dark:text-emerald-400">
+            <span className="flex items-center text-xs font-bold text-foreground">
               12.2 % <ArrowUpRight className="size-3.5 ml-0.5" />
             </span>
           </div>
@@ -192,7 +187,7 @@ export function ReportsView({ orders }: ReportsViewProps) {
         <div className="flex flex-col justify-between gap-3 rounded-md border border-border bg-card p-4 shadow-2xs">
           <div className="flex items-center justify-between text-muted-foreground text-xs">
             <span className="flex items-center gap-1.5 font-semibold text-foreground">
-              <span className="flex size-6 items-center justify-center rounded-full bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-400">
+              <span className="flex size-6 items-center justify-center rounded-full bg-muted text-muted-foreground">
                 <ShoppingBag className="size-3" />
               </span>
               Total Product Sales
@@ -205,10 +200,10 @@ export function ReportsView({ orders }: ReportsViewProps) {
           </div>
 
           <div className="flex items-center justify-between text-xs border-t border-border pt-2">
-            <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+            <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-bold text-foreground border border-border">
               + 125 Items
             </span>
-            <span className="flex items-center text-xs font-bold text-emerald-600 dark:text-emerald-400">
+            <span className="flex items-center text-xs font-bold text-foreground">
               10 % <ArrowUpRight className="size-3.5 ml-0.5" />
             </span>
           </div>
@@ -218,7 +213,7 @@ export function ReportsView({ orders }: ReportsViewProps) {
         <div className="flex flex-col justify-between gap-3 rounded-md border border-border bg-card p-4 shadow-2xs">
           <div className="flex items-center justify-between text-muted-foreground text-xs">
             <span className="flex items-center gap-1.5 font-semibold text-foreground">
-              <span className="flex size-6 items-center justify-center rounded-full bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-400">
+              <span className="flex size-6 items-center justify-center rounded-full bg-muted text-muted-foreground">
                 <Users className="size-3" />
               </span>
               Total Customers
@@ -231,10 +226,10 @@ export function ReportsView({ orders }: ReportsViewProps) {
           </div>
 
           <div className="flex items-center justify-between text-xs border-t border-border pt-2">
-            <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">
+            <span className="rounded-full bg-destructive/10 px-2 py-0.5 text-[11px] font-bold text-destructive border border-destructive/20">
               - 5 Persons
             </span>
-            <span className="flex items-center text-xs font-bold text-rose-600 dark:text-rose-400">
+            <span className="flex items-center text-xs font-bold text-destructive">
               0.02 % <ArrowDownRight className="size-3.5 ml-0.5" />
             </span>
           </div>
@@ -244,7 +239,7 @@ export function ReportsView({ orders }: ReportsViewProps) {
         <div className="flex flex-col justify-between gap-3 rounded-md border border-border bg-card p-4 shadow-2xs">
           <div className="flex items-center justify-between text-muted-foreground text-xs">
             <span className="flex items-center gap-1.5 font-semibold text-foreground">
-              <span className="flex size-6 items-center justify-center rounded-full bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-400">
+              <span className="flex size-6 items-center justify-center rounded-full bg-muted text-muted-foreground">
                 <DollarSign className="size-3" />
               </span>
               Net Profit
@@ -257,10 +252,10 @@ export function ReportsView({ orders }: ReportsViewProps) {
           </div>
 
           <div className="flex items-center justify-between text-xs border-t border-border pt-2">
-            <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+            <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-bold text-foreground border border-border">
               + USD 3,792
             </span>
-            <span className="flex items-center text-xs font-bold text-emerald-600 dark:text-emerald-400">
+            <span className="flex items-center text-xs font-bold text-foreground">
               0.3 % <ArrowUpRight className="size-3.5 ml-0.5" />
             </span>
           </div>
@@ -269,20 +264,20 @@ export function ReportsView({ orders }: ReportsViewProps) {
 
       {/* Middle Section: Report Graph & Favorite Product */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Left Column: Report Graph (8 cols) */}
+        {/* Left Column: Report Graph (7 cols) */}
         {showGraph && (
           <div className="lg:col-span-7 flex flex-col justify-between rounded-md border border-border bg-card p-4 shadow-2xs">
             {/* Graph Header */}
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <span className="size-2 rounded-full bg-blue-600" />
+                <span className="size-2 rounded-full bg-primary" />
                 <h3 className="text-sm font-bold text-foreground">Report Graph</h3>
               </div>
 
               <select
                 value={graphMetric}
                 onChange={(e) => setGraphMetric(e.target.value)}
-                className="rounded-md border border-border bg-muted/30 px-3 py-1 text-xs font-bold text-foreground outline-none focus:border-blue-600"
+                className="rounded-md border border-border bg-muted/30 px-3 py-1 text-xs font-bold text-foreground outline-none focus:border-primary"
               >
                 <option value="Total Sales Amount">Total Sales Amount</option>
                 <option value="Total Product Sales">Total Product Sales</option>
@@ -295,33 +290,34 @@ export function ReportsView({ orders }: ReportsViewProps) {
             <div className="relative w-full h-48 my-2">
               <svg className="w-full h-full overflow-visible" viewBox="0 0 500 150" preserveAspectRatio="none">
                 <defs>
-                  <linearGradient id="blueGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.25" />
-                    <stop offset="100%" stopColor="#3B82F6" stopOpacity="0.0" />
+                  <linearGradient id="themeGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="currentColor" stopOpacity="0.2" />
+                    <stop offset="100%" stopColor="currentColor" stopOpacity="0.0" />
                   </linearGradient>
                 </defs>
                 {/* Grid horizontal dashed lines */}
-                <line x1="0" y1="30" x2="500" y2="30" stroke="currentColor" strokeOpacity="0.08" strokeDasharray="4 4" />
-                <line x1="0" y1="75" x2="500" y2="75" stroke="currentColor" strokeOpacity="0.08" strokeDasharray="4 4" />
-                <line x1="0" y1="120" x2="500" y2="120" stroke="currentColor" strokeOpacity="0.08" strokeDasharray="4 4" />
+                <line x1="0" y1="30" x2="500" y2="30" stroke="currentColor" strokeOpacity="0.1" strokeDasharray="4 4" />
+                <line x1="0" y1="75" x2="500" y2="75" stroke="currentColor" strokeOpacity="0.1" strokeDasharray="4 4" />
+                <line x1="0" y1="120" x2="500" y2="120" stroke="currentColor" strokeOpacity="0.1" strokeDasharray="4 4" />
 
                 {/* Filled Spline Path */}
                 <path
                   d="M 0,75 Q 35,70 70,40 T 140,25 T 210,65 T 280,45 T 350,80 T 420,50 T 500,90 L 500,150 L 0,150 Z"
-                  fill="url(#blueGradient)"
+                  className="text-primary"
+                  fill="url(#themeGradient)"
                 />
 
                 {/* Spline Stroke Line */}
                 <path
                   d="M 0,75 Q 35,70 70,40 T 140,25 T 210,65 T 280,45 T 350,80 T 420,50 T 500,90"
                   fill="none"
-                  stroke="#2563EB"
+                  className="stroke-primary"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                 />
 
                 {/* End Point Indicator */}
-                <circle cx="500" cy="90" r="4" fill="#2563EB" />
+                <circle cx="500" cy="90" r="4" className="fill-primary" />
               </svg>
             </div>
 
@@ -351,13 +347,13 @@ export function ReportsView({ orders }: ReportsViewProps) {
           </div>
         )}
 
-        {/* Right Column: Favorite Product (5 cols if graph shown, 12 cols if hidden) */}
+        {/* Right Column: Favorite Product */}
         <div className={`${showGraph ? "lg:col-span-5" : "lg:col-span-12"} flex flex-col justify-between rounded-md border border-border bg-card p-4 shadow-2xs`}>
           <div>
             {/* Header */}
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <span className="size-2 rounded-full bg-blue-600" />
+                <span className="size-2 rounded-full bg-primary" />
                 <h3 className="text-sm font-bold text-foreground">Favorite Product</h3>
               </div>
 
@@ -368,7 +364,7 @@ export function ReportsView({ orders }: ReportsViewProps) {
                   value={favoriteSearch}
                   onChange={(e) => setFavoriteSearch(e.target.value)}
                   placeholder="Search..."
-                  className="w-28 rounded-md border border-border bg-muted/30 py-1 pl-8 pr-2 text-xs text-foreground outline-none focus:w-36 transition-all focus:border-blue-600"
+                  className="w-28 rounded-md border border-border bg-muted/30 py-1 pl-8 pr-2 text-xs text-foreground outline-none focus:w-36 transition-all focus:border-primary"
                 />
               </div>
             </div>
@@ -390,7 +386,7 @@ export function ReportsView({ orders }: ReportsViewProps) {
                         <img
                           src={p.image}
                           alt={p.name}
-                          className="size-8 rounded-md object-cover bg-slate-100 mx-auto"
+                          className="size-8 rounded-md object-cover bg-muted mx-auto"
                         />
                       </td>
                       <td className="p-2 text-center">
@@ -415,7 +411,7 @@ export function ReportsView({ orders }: ReportsViewProps) {
       <div className="flex flex-col gap-4 border-t border-border pt-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="size-2 rounded-full bg-blue-600" />
+            <span className="size-2 rounded-full bg-primary" />
             <h3 className="text-sm font-bold text-foreground">All Orders</h3>
           </div>
 
@@ -449,7 +445,7 @@ export function ReportsView({ orders }: ReportsViewProps) {
                 value={historySearch}
                 onChange={(e) => setHistorySearch(e.target.value)}
                 placeholder="Search..."
-                className="w-32 rounded-md border border-border bg-muted/30 py-1.5 pl-8 pr-2 text-xs text-foreground outline-none focus:border-blue-600"
+                className="w-32 rounded-md border border-border bg-muted/30 py-1.5 pl-8 pr-2 text-xs text-foreground outline-none focus:border-primary"
               />
             </div>
           </div>
@@ -482,7 +478,7 @@ export function ReportsView({ orders }: ReportsViewProps) {
                   <td className="p-3">
                     <span
                       className={`font-semibold ${
-                        ord.status === "Cancelled" ? "text-rose-500" : "text-emerald-600 dark:text-emerald-400"
+                        ord.status === "Cancelled" ? "text-destructive" : "text-foreground"
                       }`}
                     >
                       {ord.status === "Cancelled" ? "Canceled" : "Done"}
@@ -491,10 +487,10 @@ export function ReportsView({ orders }: ReportsViewProps) {
                   <td className="p-3 font-extrabold">USD {ord.total.toFixed(2)}</td>
                   <td className="p-3">
                     <span
-                      className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                      className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold border ${
                         ord.paymentStatus === "Unpaid" || ord.status === "Cancelled"
-                          ? "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300"
-                          : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
+                          ? "bg-destructive/10 text-destructive border-destructive/20"
+                          : "bg-muted text-foreground border-border"
                       }`}
                     >
                       {ord.paymentStatus || "Paid"}
@@ -503,7 +499,7 @@ export function ReportsView({ orders }: ReportsViewProps) {
                   <td className="p-3 text-right">
                     <button
                       onClick={() => setSelectedOrderForDetail(ord)}
-                      className="font-bold text-blue-600 hover:underline dark:text-blue-400"
+                      className="font-bold text-foreground underline hover:text-primary"
                     >
                       Detail
                     </button>
@@ -521,7 +517,7 @@ export function ReportsView({ orders }: ReportsViewProps) {
           <div className="w-full max-w-md rounded-md border border-border bg-card p-5 shadow-xl animate-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div>
-                <span className="text-xs font-mono font-bold text-blue-600">
+                <span className="text-xs font-mono font-bold text-foreground">
                   {selectedOrderForDetail.orderNumber}
                 </span>
                 <h3 className="text-sm font-bold text-foreground">
@@ -530,7 +526,7 @@ export function ReportsView({ orders }: ReportsViewProps) {
               </div>
               <button
                 onClick={() => setSelectedOrderForDetail(null)}
-                className="flex size-7 items-center justify-center rounded-full text-rose-500 hover:bg-rose-50"
+                className="flex size-7 items-center justify-center rounded-full text-destructive hover:bg-destructive/10"
               >
                 <X className="size-4" />
               </button>
@@ -570,7 +566,7 @@ export function ReportsView({ orders }: ReportsViewProps) {
 
             <Button
               onClick={() => setSelectedOrderForDetail(null)}
-              className="w-full bg-blue-600 text-white hover:bg-blue-700"
+              className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
             >
               Close Receipt
             </Button>
