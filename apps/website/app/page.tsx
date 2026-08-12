@@ -132,10 +132,10 @@ export default function POSPage() {
         <div className="lg:hidden fixed bottom-4 left-4 right-4 z-40">
           <button
             onClick={() => store.setIsMobileCartOpen(true)}
-            className="flex w-full items-center justify-between rounded-md bg-blue-600 px-4 py-3.5 text-white shadow-xl hover:bg-blue-700 transition-transform active:scale-[0.99]"
+            className="flex w-full items-center justify-between rounded-md bg-primary text-primary-foreground px-4 py-3.5 shadow-xl hover:bg-primary/90 transition-transform active:scale-[0.99]"
           >
             <div className="flex items-center gap-2">
-              <div className="flex size-7 items-center justify-center rounded-full bg-white/20 font-bold text-xs">
+              <div className="flex size-7 items-center justify-center rounded-full bg-primary-foreground/20 font-bold text-xs">
                 {cartItemCount}
               </div>
               <span className="text-sm font-bold">View Current Order</span>

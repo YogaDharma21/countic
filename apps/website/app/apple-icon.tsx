@@ -14,7 +14,7 @@ export default function AppleIcon() {
       <div
         style={{
           fontSize: 90,
-          background: "linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)",
+          background: "#18181b",
           width: "100%",
           height: "100%",
           display: "flex",
@@ -22,6 +22,7 @@ export default function AppleIcon() {
           justifyContent: "center",
           color: "white",
           borderRadius: "36px",
+          border: "2px solid #27272a",
         }}
       >
         🥐

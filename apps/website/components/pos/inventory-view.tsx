@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Package, Plus, Trash2 } from "lucide-react"
+import { Plus } from "lucide-react"
 import { Product, posDb } from "@/lib/db"
 import { Button } from "@/components/ui/button"
 
@@ -21,20 +21,16 @@ export function InventoryView({ products }: InventoryViewProps) {
     if (!name || !price) return
 
     let catId = "breads"
-    let badgeColor = "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300"
+    const badgeColor = "bg-muted text-muted-foreground border border-border"
 
     if (categoryName === "Pastry") {
       catId = "pastries"
-      badgeColor = "bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300"
     } else if (categoryName === "Cake") {
       catId = "cakes"
-      badgeColor = "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300"
     } else if (categoryName === "Donut") {
       catId = "donuts"
-      badgeColor = "bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300"
     } else if (categoryName === "Sandwich") {
       catId = "sandwich"
-      badgeColor = "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
     }
 
     posDb.addProduct({
@@ -53,7 +49,7 @@ export function InventoryView({ products }: InventoryViewProps) {
   }
 
   return (
-    <div className="flex flex-col gap-6 p-4 sm:p-6">
+    <div className="flex flex-col gap-6 p-4 sm:p-6 bg-card rounded-md border border-border shadow-xs">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-bold text-foreground">Inventory & Product Catalog</h1>
@@ -64,7 +60,7 @@ export function InventoryView({ products }: InventoryViewProps) {
 
         <Button
           onClick={() => setIsAddOpen(true)}
-          className="flex items-center gap-1.5 rounded-md bg-blue-600 font-semibold text-white hover:bg-blue-700 shadow-xs"
+          className="flex items-center gap-1.5 rounded-md bg-primary text-primary-foreground font-semibold hover:bg-primary/90 shadow-xs"
         >
           <Plus className="size-4" />
           <span>Add New Product</span>
@@ -85,7 +81,7 @@ export function InventoryView({ products }: InventoryViewProps) {
             {products.map((p) => (
               <tr key={p.id} className="hover:bg-muted/20">
                 <td className="p-3 flex items-center gap-3">
-                  <img src={p.image} alt={p.name} className="size-10 rounded-md object-cover bg-slate-100" />
+                  <img src={p.image} alt={p.name} className="size-10 rounded-md object-cover bg-muted" />
                   <div>
                     <div className="font-bold text-foreground">{p.name}</div>
                     <div className="text-[11px] text-muted-foreground line-clamp-1">{p.description}</div>
@@ -98,7 +94,7 @@ export function InventoryView({ products }: InventoryViewProps) {
                 </td>
                 <td className="p-3 font-bold">${p.price.toFixed(2)}</td>
                 <td className="p-3">
-                  <span className="inline-flex items-center gap-1 text-emerald-600 font-semibold">
+                  <span className="inline-flex items-center gap-1 text-foreground font-semibold">
                     <span className="size-2 rounded-full bg-emerald-500" />
                     In Stock
                   </span>
@@ -123,7 +119,7 @@ export function InventoryView({ products }: InventoryViewProps) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Vanilla Bean Muffin"
-                  className="w-full rounded-md border border-border bg-muted/40 p-2 outline-none focus:border-blue-600"
+                  className="w-full rounded-md border border-border bg-muted/40 p-2 text-foreground outline-none focus:border-primary"
                 />
               </div>
 
@@ -132,7 +128,7 @@ export function InventoryView({ products }: InventoryViewProps) {
                 <select
                   value={categoryName}
                   onChange={(e) => setCategoryName(e.target.value)}
-                  className="w-full rounded-md border border-border bg-muted/40 p-2 outline-none focus:border-blue-600"
+                  className="w-full rounded-md border border-border bg-muted/40 p-2 text-foreground outline-none focus:border-primary"
                 >
                   <option value="Bread">Bread</option>
                   <option value="Pastry">Pastry</option>
@@ -150,7 +146,7 @@ export function InventoryView({ products }: InventoryViewProps) {
                   required
                   value={price}
                   onChange={(e) => setPrice(e.target.value)}
-                  className="w-full rounded-md border border-border bg-muted/40 p-2 outline-none focus:border-blue-600"
+                  className="w-full rounded-md border border-border bg-muted/40 p-2 text-foreground outline-none focus:border-primary"
                 />
               </div>
 
@@ -161,7 +157,7 @@ export function InventoryView({ products }: InventoryViewProps) {
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Short description..."
                   rows={2}
-                  className="w-full rounded-md border border-border bg-muted/40 p-2 outline-none focus:border-blue-600"
+                  className="w-full rounded-md border border-border bg-muted/40 p-2 text-foreground outline-none focus:border-primary"
                 />
               </div>
             </div>
@@ -170,7 +166,7 @@ export function InventoryView({ products }: InventoryViewProps) {
               <Button type="button" variant="outline" size="sm" onClick={() => setIsAddOpen(false)}>
                 Cancel
               </Button>
-              <Button type="submit" size="sm" className="bg-blue-600 text-white hover:bg-blue-700">
+              <Button type="submit" size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
                 Save Product
               </Button>
             </div>

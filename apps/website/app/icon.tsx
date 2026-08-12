@@ -14,7 +14,7 @@ export default function Icon() {
       <div
         style={{
           fontSize: 18,
-          background: "#2563EB",
+          background: "#18181b",
           width: "100%",
           height: "100%",
           display: "flex",
@@ -22,8 +22,7 @@ export default function Icon() {
           justifyContent: "center",
           color: "white",
           borderRadius: "8px",
-          fontWeight: 800,
-          boxShadow: "0 2px 4px rgba(0,0,0,0.1)",
+          border: "1px solid #27272a",
         }}
       >
         🥐
