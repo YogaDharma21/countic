@@ -93,7 +93,7 @@ export function OrderCartPanel({
   }
 
   return (
-    <Card className="flex h-full flex-col justify-between bg-card p-4 sm:p-5 border-l border-border rounded-none shadow-none">
+    <Card className="flex h-full flex-col justify-between bg-card p-4 sm:p-5 border-0 lg:border-l border-border rounded-none shadow-none">
       {/* Top Header & Customer Info */}
       <div className="flex flex-col gap-4">
         <CardHeader className="p-0 flex flex-row items-center justify-between">

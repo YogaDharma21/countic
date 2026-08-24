@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect } from "react"
 import {
   ShoppingBag,
   TrendingUp,
@@ -9,16 +10,10 @@ import {
   Settings,
   LogOut,
   ChevronDown,
+  X,
 } from "lucide-react"
 import { CashierProfile } from "@/lib/db"
 import { Button } from "@/components/ui/button"
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetDescription,
-} from "@/components/ui/sheet"
 
 interface SideDrawerNavProps {
   isOpen: boolean
@@ -29,6 +24,15 @@ interface SideDrawerNavProps {
   onLogout: () => void
 }
 
+const NAV_ITEMS = [
+  { id: "pos", label: "Point of Sales", icon: <ShoppingBag className="size-4" /> },
+  { id: "activity", label: "Activity", icon: <TrendingUp className="size-4" /> },
+  { id: "report", label: "Report", icon: <BarChart3 className="size-4" /> },
+  { id: "inventory", label: "Inventory", icon: <Package className="size-4" /> },
+  { id: "teams", label: "Teams", icon: <Users className="size-4" /> },
+  { id: "settings", label: "Settings", icon: <Settings className="size-4" /> },
+] as const
+
 export function SideDrawerNav({
   isOpen,
   cashier,
@@ -37,38 +41,72 @@ export function SideDrawerNav({
   onClose,
   onLogout,
 }: SideDrawerNavProps) {
-  const NAV_ITEMS = [
-    { id: "pos", label: "Point of Sales", icon: <ShoppingBag className="size-4" /> },
-    { id: "activity", label: "Activity", icon: <TrendingUp className="size-4" /> },
-    { id: "report", label: "Report", icon: <BarChart3 className="size-4" /> },
-    { id: "inventory", label: "Inventory", icon: <Package className="size-4" /> },
-    { id: "teams", label: "Teams", icon: <Users className="size-4" /> },
-    { id: "settings", label: "Settings", icon: <Settings className="size-4" /> },
-  ] as const
+  // Handle keyboard Escape and body scroll lock
+  useEffect(() => {
+    if (!isOpen) return
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose()
+      }
+    }
+
+    document.body.style.overflow = "hidden"
+    window.addEventListener("keydown", handleKeyDown)
+
+    return () => {
+      document.body.style.overflow = ""
+      window.removeEventListener("keydown", handleKeyDown)
+    }
+  }, [isOpen, onClose])
 
   return (
-    <Sheet open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <SheetContent side="left" className="w-72 p-5 flex flex-col justify-between bg-card border-r border-border">
-        <SheetHeader className="sr-only">
-          <SheetTitle>Navigation Menu</SheetTitle>
-          <SheetDescription>Main application section navigation</SheetDescription>
-        </SheetHeader>
+    <>
+      {/* Backdrop Overlay with pure CSS opacity transition */}
+      <div
+        onClick={onClose}
+        aria-hidden="true"
+        className={`fixed inset-0 z-50 bg-black/40 transition-opacity duration-200 ease-out ${
+          isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+      />
 
+      {/* Drawer Panel with hardware-accelerated transform */}
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-label="Navigation Menu"
+        className={`fixed inset-y-0 left-0 z-50 w-72 p-5 flex flex-col justify-between bg-card border-r border-border shadow-2xl transition-transform duration-200 ease-out will-change-transform ${
+          isOpen ? "translate-x-0 pointer-events-auto" : "-translate-x-full pointer-events-none"
+        }`}
+      >
         {/* Top Section: User Profile & Nav */}
-        <div className="flex flex-col gap-6 pt-2">
-          <div className="flex items-center gap-3 border-b border-border pb-4">
-            <img
-              src={cashier.avatarUrl}
-              alt={cashier.name}
-              className="size-10 rounded-full object-cover ring-2 ring-border"
-            />
-            <div className="flex flex-col">
-              <div className="flex items-center gap-1">
-                <span className="text-sm font-bold text-foreground">{cashier.name}</span>
-                <ChevronDown className="size-3.5 text-muted-foreground" />
+        <div className="flex flex-col gap-6 pt-1">
+          <div className="flex items-center justify-between border-b border-border pb-4">
+            <div className="flex items-center gap-3">
+              <img
+                src={cashier.avatarUrl}
+                alt={cashier.name}
+                className="size-10 rounded-full object-cover ring-2 ring-border"
+              />
+              <div className="flex flex-col">
+                <div className="flex items-center gap-1">
+                  <span className="text-sm font-bold text-foreground">{cashier.name}</span>
+                  <ChevronDown className="size-3.5 text-muted-foreground" />
+                </div>
+                <span className="text-xs text-muted-foreground">{cashier.role}</span>
               </div>
-              <span className="text-xs text-muted-foreground">{cashier.role}</span>
             </div>
+
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              onClick={onClose}
+              className="rounded-md text-muted-foreground hover:text-foreground"
+              aria-label="Close navigation"
+            >
+              <X className="size-4" />
+            </Button>
           </div>
 
           {/* Navigation Links */}
@@ -110,7 +148,7 @@ export function SideDrawerNav({
             </div>
           </Button>
         </div>
-      </SheetContent>
-    </Sheet>
+      </aside>
+    </>
   )
 }

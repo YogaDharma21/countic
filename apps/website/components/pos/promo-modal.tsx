@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Ticket, Check } from "lucide-react"
+import { Ticket } from "lucide-react"
 import { PROMOS } from "@/lib/db"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
