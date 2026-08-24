@@ -98,15 +98,15 @@ export function TrackOrderBar({ orders, onUpdateStatus }: TrackOrderBarProps) {
                   <Card
                     key={ord.id}
                     onClick={() => handleCycleStatus(ord)}
-                    className="flex min-w-[200px] flex-col justify-between gap-1.5 border-border bg-muted/30 p-2.5 transition-all hover:border-primary/40 hover:bg-card cursor-pointer shadow-none"
+                    className="flex min-w-[220px] sm:min-w-[240px] flex-col justify-between gap-1.5 border-border bg-muted/30 p-2.5 transition-all hover:border-primary/40 hover:bg-card cursor-pointer shadow-none"
                     title="Click to advance kitchen order status"
                   >
                     <CardContent className="p-0 flex flex-col justify-between h-full gap-1.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-foreground truncate max-w-[120px]">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-bold text-foreground truncate">
                           {ord.customerName}
                         </span>
-                        <Badge variant={statusInfo.variant} className="gap-1 text-[10px] font-bold">
+                        <Badge variant={statusInfo.variant} className="shrink-0 whitespace-nowrap gap-1 text-[10px] font-bold">
                           {statusInfo.icon}
                           {statusInfo.label}
                         </Badge>

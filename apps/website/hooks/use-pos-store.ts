@@ -1,16 +1,18 @@
 "use client"
 
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useCallback, useSyncExternalStore } from "react"
 import { posDb, Product, Category, Order, OrderItem, POSTable, CashierProfile, PROMOS } from "@/lib/db"
 
+const emptySubscribe = () => () => {}
+
 export function usePosStore() {
-  const [isMounted, setIsMounted] = useState<boolean>(false)
-  const [products, setProducts] = useState<Product[]>([])
-  const [categories, setCategories] = useState<Category[]>([])
-  const [orders, setOrders] = useState<Order[]>([])
-  const [tables, setTables] = useState<POSTable[]>([])
-  const [cart, setCart] = useState(posDb.getCart())
-  const [cashier, setCashier] = useState<CashierProfile>(posDb.getCashierProfile())
+  const isMounted = useSyncExternalStore(emptySubscribe, () => true, () => false)
+  const [products, setProducts] = useState<Product[]>(() => posDb.getProducts())
+  const [categories, setCategories] = useState<Category[]>(() => posDb.getCategories())
+  const [orders, setOrders] = useState<Order[]>(() => posDb.getOrders())
+  const [tables, setTables] = useState<POSTable[]>(() => posDb.getTables())
+  const [cart, setCart] = useState(() => posDb.getCart())
+  const [cashier, setCashier] = useState<CashierProfile>(() => posDb.getCashierProfile())
   const [selectedCategory, setSelectedCategory] = useState<string>("all")
   const [searchQuery, setSearchQuery] = useState<string>("")
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
@@ -32,9 +34,6 @@ export function usePosStore() {
   }, [])
 
   useEffect(() => {
-    setIsMounted(true)
-    refreshData()
-
     const handleDbChange = () => {
       refreshData()
     }

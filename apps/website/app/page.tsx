@@ -13,7 +13,6 @@ import { PaymentModal } from "@/components/pos/payment-modal"
 import { ActivityView } from "@/components/pos/activity-view"
 import { InventoryView } from "@/components/pos/inventory-view"
 import { ReportsView } from "@/components/pos/reports-view"
-import { ShoppingCart } from "lucide-react"
 
 export default function POSPage() {
   const store = usePosStore()
@@ -33,7 +32,11 @@ export default function POSPage() {
       {/* Main Body */}
       <main className="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
         {/* Left / Main Interactive Area */}
-        <div className="flex-1 flex flex-col justify-between p-4 sm:p-6 overflow-y-auto">
+        <div
+          className={`flex-1 flex flex-col justify-between p-4 sm:p-6 overflow-y-auto ${
+            store.activeTab === "pos" && cartItemCount > 0 ? "pb-28 lg:pb-6" : ""
+          }`}
+        >
           {store.activeTab === "pos" && (
             <div className="flex flex-col gap-5">
               {/* Category Pills Bar */}
@@ -85,7 +88,7 @@ export default function POSPage() {
 
           {/* Bottom Track Order Bar (Visible on POS Tab) */}
           {store.activeTab === "pos" && (
-            <div className="mt-6 sticky bottom-0 z-20">
+            <div className="mt-6 lg:sticky lg:bottom-0 z-20">
               <TrackOrderBar
                 orders={store.activeOrders}
                 onUpdateStatus={store.updateOrderStatus}

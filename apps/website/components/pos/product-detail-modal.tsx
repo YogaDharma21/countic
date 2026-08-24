@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { Minus, Plus } from "lucide-react"
 import { Product } from "@/lib/db"
 import { Button } from "@/components/ui/button"
@@ -28,24 +28,23 @@ export function ProductDetailModal({
   const [quantity, setQuantity] = useState<number>(1)
   const [notes, setNotes] = useState<string>("")
 
-  useEffect(() => {
-    if (isOpen) {
-      setQuantity(1)
-      setNotes("")
-    }
-  }, [isOpen, product])
-
   if (!product) return null
 
   const totalPrice = (product.price * quantity).toFixed(2)
 
-  const handleAdd = () => {
-    onAddToCart(product, quantity, notes)
+  const handleClose = () => {
+    setQuantity(1)
+    setNotes("")
     onClose()
   }
 
+  const handleAdd = () => {
+    onAddToCart(product, quantity, notes)
+    handleClose()
+  }
+
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+    <Dialog open={isOpen} onOpenChange={(open) => !open && handleClose()}>
       <DialogContent className="max-w-md p-5 bg-card">
         <DialogHeader className="pb-2 border-b border-border">
           <DialogTitle className="text-base font-semibold">Detail Menu</DialogTitle>
