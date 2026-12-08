@@ -13,7 +13,7 @@ const fontMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Sweetie POS - Bakery Cashier Point of Sale",
+  title: "MiniPOS - Bakery Cashier Point of Sale",
   description: "Modern mobile-first Point of Sale cashier application for bakery and retail stores.",
   icons: {
     icon: "/icon",

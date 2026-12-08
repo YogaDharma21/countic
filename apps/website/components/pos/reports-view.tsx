@@ -92,7 +92,7 @@ export function ReportsView({ orders }: ReportsViewProps) {
     const encodedUri = encodeURI(csvContent)
     const link = document.createElement("a")
     link.setAttribute("href", encodedUri)
-    link.setAttribute("download", `Bakehouse_Sales_Report_${datePeriod}.csv`)
+    link.setAttribute("download", `MiniPOS_Sales_Report_${datePeriod}.csv`)
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)

@@ -13,7 +13,7 @@ const fontMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Countic POS — Next-Gen Point of Sale System",
+  title: "MiniPOS - Next-Gen Point of Sale System",
   description: "High-performance point-of-sale solution with real-time kitchen tracking, inventory control, and advanced analytics.",
 }
 

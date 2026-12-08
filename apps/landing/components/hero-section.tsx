@@ -28,7 +28,7 @@ export function HeroSection() {
         {/* Top Release Badge */}
         <Badge variant="outline" className="mb-6 px-3 py-1 font-mono text-xs uppercase tracking-widest gap-2 bg-card border-foreground/20 text-foreground">
           <span className="size-1.5 rounded-full bg-foreground animate-pulse" />
-          <span>Countic 2.0 • Monochrome POS Engine</span>
+          <span>MiniPOS 2.0 • Monochrome POS Engine</span>
         </Badge>
 
         {/* Main Headline */}

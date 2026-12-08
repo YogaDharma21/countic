@@ -12,10 +12,10 @@ export function Footer() {
           <div className="md:col-span-1 space-y-3">
             <div className="flex items-center gap-3">
               <div className="flex size-8 items-center justify-center rounded-md border border-foreground/20 bg-foreground text-background font-mono text-xs font-bold">
-                C
+                M
               </div>
               <span className="font-mono text-base font-extrabold tracking-wider text-foreground">
-                COUNTIC
+                MINIPOS
               </span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
@@ -55,7 +55,7 @@ export function Footer() {
           <div className="space-y-3 font-mono text-xs">
             <span className="font-bold text-foreground uppercase tracking-wider block">Platform</span>
             <ul className="space-y-2 text-muted-foreground">
-              <li><span className="text-foreground">Countic POS v2.0</span></li>
+              <li><span className="text-foreground">MiniPOS v2.0</span></li>
               <li><span>Next.js 16 • React 19 • Tailwind 4</span></li>
               <li><span>Monochrome Design System</span></li>
               <li><span>Base-UI / Shadcn Components</span></li>
@@ -64,7 +64,7 @@ export function Footer() {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-muted-foreground">
-          <span>&copy; {new Date().getFullYear()} Countic Systems Inc. All rights reserved.</span>
+          <span>&copy; {new Date().getFullYear()} MiniPOS Systems Inc. All rights reserved.</span>
           <div className="flex items-center gap-6">
             <span className="hover:text-foreground transition-colors cursor-pointer">Privacy Policy</span>
             <span className="hover:text-foreground transition-colors cursor-pointer">Terms of Service</span>

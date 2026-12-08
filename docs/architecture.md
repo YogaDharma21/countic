@@ -3,7 +3,7 @@
 ## Project Structure
 
 ```
-starter-kit/
+minipos/
 ├── apps/           # Individual projects (web, mobile, desktop, backend, cli)
 ├── docker/         # Docker configurations
 ├── docs/           # Documentation

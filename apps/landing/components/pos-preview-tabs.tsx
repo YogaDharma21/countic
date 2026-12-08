@@ -134,7 +134,7 @@ export function PosPreviewTabs() {
             Live Application Preview
           </Badge>
           <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
-            Experience Countic POS in Action
+            Experience MiniPOS in Action
           </h2>
           <p className="mt-3 text-sm sm:text-base text-muted-foreground">
             Interactive demo mirroring the core POS system features. Test order processing, kitchen workflows, stock tracking, and sales reports below.
@@ -149,7 +149,7 @@ export function PosPreviewTabs() {
               <span className="size-3 rounded-full border border-foreground/30 bg-foreground/10" />
               <span className="size-3 rounded-full border border-foreground/30 bg-foreground/10" />
               <span className="size-3 rounded-full border border-foreground/30 bg-foreground/10" />
-              <span className="ml-2 font-semibold text-foreground/80">countic-pos-v2.0 // TERMINAL_01</span>
+              <span className="ml-2 font-semibold text-foreground/80">minipos-v2.0 // TERMINAL_01</span>
             </div>
 
             {/* Navigation Tabs Header */}
