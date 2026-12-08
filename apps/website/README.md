@@ -1,6 +1,6 @@
-# Next.js template
+# MiniPOS
 
-This is a Next.js template with shadcn/ui.
+This is the MiniPOS web application built with Next.js and shadcn/ui.
 
 ## Adding components
 

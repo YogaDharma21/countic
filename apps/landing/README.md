@@ -1,6 +1,6 @@
-# Next.js template
+# MiniPOS Landing
 
-This is a Next.js template with shadcn/ui.
+This is a Next.js landing page for MiniPOS with shadcn/ui.
 
 ## Adding components
 

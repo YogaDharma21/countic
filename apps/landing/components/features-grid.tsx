@@ -17,7 +17,7 @@ export function FeaturesGrid() {
             Engineered for Uncompromising Speed & Reliability
           </h2>
           <p className="mt-3 text-sm sm:text-base text-muted-foreground">
-            Every feature in Countic is designed to reduce friction at counter checkout and eliminate operational bottlenecks in high-volume environments.
+            Every feature in MiniPOS is designed to reduce friction at counter checkout and eliminate operational bottlenecks in high-volume environments.
           </p>
         </div>
 

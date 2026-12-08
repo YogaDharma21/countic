@@ -106,7 +106,7 @@ export function ActivityView({
     const encodedUri = encodeURI(csvContent)
     const link = document.createElement("a")
     link.setAttribute("href", encodedUri)
-    link.setAttribute("download", `Bakehouse_Order_History_${startDate}_to_${endDate}.csv`)
+    link.setAttribute("download", `MiniPOS_Order_History_${startDate}_to_${endDate}.csv`)
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
@@ -186,10 +186,10 @@ export function ActivityView({
           </nav>
         </CardContent>
 
-        {/* Bakehouse POS Footer */}
+        {/* MiniPOS Footer */}
         <div className="mt-8 border-t border-border pt-4 flex flex-col gap-1.5 text-[11px] text-muted-foreground">
           <div className="font-bold text-foreground flex items-center gap-1.5">
-            <span className="text-foreground">Bakehouse</span>
+            <span className="text-foreground">MiniPOS</span>
             <span>•</span>
             <span>POS System</span>
           </div>
@@ -197,7 +197,7 @@ export function ActivityView({
             The dreamy taste & magic of sweet moments in every bite from our bakery.
           </p>
           <div className="mt-2 flex items-center justify-between text-[10px] text-muted-foreground">
-            <span>© 2024, Bakehouse</span>
+            <span>© 2024, MiniPOS</span>
             <div className="flex gap-2">
               <span className="hover:underline cursor-pointer">Contacts</span>
               <span className="hover:underline cursor-pointer">Help</span>

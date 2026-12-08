@@ -26,11 +26,11 @@ export function LandingHeader() {
         {/* Brand / Logo */}
         <div className="flex items-center gap-3 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
           <div className="flex size-9 items-center justify-center rounded-lg border border-foreground/20 bg-foreground text-background font-mono text-sm font-bold shadow-xs">
-            C
+            M
           </div>
           <div className="flex flex-col">
             <span className="font-mono text-base font-extrabold tracking-wider text-foreground">
-              COUNTIC
+              MINIPOS
             </span>
             <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">
               POS SYSTEM

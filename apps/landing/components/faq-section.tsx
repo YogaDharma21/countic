@@ -11,20 +11,20 @@ interface FAQItem {
 
 const FAQS: FAQItem[] = [
   {
-    question: "What hardware is compatible with Countic POS?",
-    answer: "Countic POS runs in any modern web browser or as a native app on Windows, macOS, iPadOS, Android, and Linux. It supports standard ESC/POS thermal receipt printers, USB/Bluetooth barcode scanners, and cash drawers."
+    question: "What hardware is compatible with MiniPOS?",
+    answer: "MiniPOS runs in any modern web browser or as a native app on Windows, macOS, iPadOS, Android, and Linux. It supports standard ESC/POS thermal receipt printers, USB/Bluetooth barcode scanners, and cash drawers."
   },
   {
     question: "How does the Offline-First mode work during internet outages?",
-    answer: "When your internet connection drops, Countic automatically buffers all order transactions and stock updates locally using IndexedDB. As soon as your connection recovers, all offline orders are securely synced to the server without double-charging or losing data."
+    answer: "When your internet connection drops, MiniPOS automatically buffers all order transactions and stock updates locally using IndexedDB. As soon as your connection recovers, all offline orders are securely synced to the server without double-charging or losing data."
   },
   {
     question: "Can I sync kitchen display monitors (KDS) with counter terminals?",
-    answer: "Yes! Countic includes built-in WebSocket real-time synchronization. Orders entered at the counter appear on kitchen display screens in under 12 milliseconds, allowing prep staff to track item readiness and notify cashiers when orders are ready for pickup."
+    answer: "Yes! MiniPOS includes built-in WebSocket real-time synchronization. Orders entered at the counter appear on kitchen display screens in under 12 milliseconds, allowing prep staff to track item readiness and notify cashiers when orders are ready for pickup."
   },
   {
     question: "Are there any hidden transaction fees or commissions?",
-    answer: "Zero. Countic does not take any percentage or commission from your sales. You pay a flat monthly subscription fee per terminal or venue, regardless of how much revenue you process."
+    answer: "Zero. MiniPOS does not take any percentage or commission from your sales. You pay a flat monthly subscription fee per terminal or venue, regardless of how much revenue you process."
   },
   {
     question: "How difficult is it to migrate my product catalog from legacy POS software?",

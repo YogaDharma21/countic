@@ -1,6 +1,6 @@
-# Starter Kit
+# MiniPOS
 
-A **polyglot monorepo** template for managing multiple independent projects in various languages and frameworks.
+A **polyglot monorepo** for MiniPOS applications and services.
 
 ## Philosophy
 
